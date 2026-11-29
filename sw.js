@@ -1,4 +1,4 @@
-const CACHE_NAME = 'postvault-v3';
+const CACHE_NAME = 'postvault-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -22,10 +22,13 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+  // Never intercept cross-origin API requests (e.g. script.google.com / googleusercontent)
+  if (!event.request.url.startsWith(self.location.origin)) return;
+
   event.respondWith(
     fetch(event.request)
       .then(res => {
-        if (res && res.status === 200 && event.request.url.startsWith(self.location.origin)) {
+        if (res && res.status === 200) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
         }
