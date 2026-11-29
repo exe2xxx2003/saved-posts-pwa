@@ -203,7 +203,7 @@
   <script src="./data.js"></script>
   <script>
     const SHEET_ID = '1nMaoM5NW3zppcaALRp9Rj77VvI6hDIdrD7nse7Gh9I0';
-    const STORAGE_POSTS_KEY = 'postvault_posts_v3';
+    const STORAGE_POSTS_KEY = 'postvault_posts_v4';
     const STORAGE_DELETED_KEY = 'postvault_deleted_urls_v1';
     const STORAGE_CONFIG_KEY = 'postvault_config_v1';
 
@@ -227,6 +227,7 @@
       '鳥取': [35.5011, 134.2351],
       '宮城': [38.6905, 141.3127],
       '富山': [36.5781, 137.5960],
+      '滋賀': [35.2115, 135.9673],
       '飛驒高山': [36.3267, 137.2981],
       '多洛米蒂': [46.4336, 11.6166],
       '沖繩': [26.2124, 127.6809],
@@ -792,30 +793,67 @@
       });
     }
 
-    // Sync from Google Sheets (Apps Script JSON first, fallback gviz if shared)
-    async function syncFromGoogleSheets() {
+    // Auto & Manual Sync from Google Sheets
+    let lastSyncTs = 0;
+    let isSyncing = false;
+
+    async function syncFromGoogleSheets(silent = false) {
+      if (isSyncing) return;
+      if (!config.gasUrl) {
+        if (!silent) openSettingsModal();
+        return;
+      }
+
+      isSyncing = true;
       const btn = document.getElementById('syncNowBtn');
       const icon = document.getElementById('syncIcon');
+      const badge = document.getElementById('syncBadge');
       icon.classList.add('animate-spin');
       btn.disabled = true;
+      if (badge) badge.textContent = '⏳ 自動同步中...';
 
       try {
-        if (config.gasUrl) {
-          const syncUrl = config.gasUrl + (config.gasUrl.includes('?') ? '&' : '?') + 'format=postvault';
-          const res = await fetch(syncUrl);
-          const data = await res.json();
-          if (data.ok && Array.isArray(data.posts)) {
-            posts = data.posts.filter(p => p.category !== '失敗' && p.title !== '無法讀取');
-            savePostsCache();
-            render();
+        const sep = config.gasUrl.includes('?') ? '&' : '?';
+        const syncUrl = `${config.gasUrl}${sep}format=postvault&_t=${Date.now()}`;
+        const res = await fetch(syncUrl, { cache: 'no-store' });
+        const data = await res.json();
+
+        if (data && data.ok && Array.isArray(data.posts)) {
+          const deletedSet = new Set(getDeletedUrls());
+          posts = data.posts.filter(p =>
+            p.category !== '失敗' &&
+            !String(p.title || '').match(/無法讀取|連結失效/) &&
+            !deletedSet.has(p.url)
+          );
+          savePostsCache();
+          lastSyncTs = Date.now();
+          render();
+          if (badge) badge.textContent = `🟢 已同步 · ${getDisplayPosts().length} / ${posts.length} 篇`;
+          if (!silent) {
             alert(`✅ 已從「存貼文」試算表同步 ${posts.length} 篇最新貼文！`);
-            return;
           }
+          return;
         }
-        openSettingsModal();
+
+        // Detect if Apps Script Web App is still serving old deployment version (returns plain array)
+        if (Array.isArray(data)) {
+          render();
+          if (!silent) {
+            alert('⚠️ 偵測到你的 Apps Script 網址仍停留在舊部署版本！\n\n請打開試算表「擴充功能 → Apps Script」→ 點右上角「部署 → 管理部署作業」→ 點「✏️ 編輯」→ 版本選「建立新版本」→ 按「部署」，網頁就能自動同步最新 18 欄貼文了！');
+          } else if (badge) {
+            badge.textContent = `⚠️ 請於 Apps Script 建立新部署版本`;
+          }
+          return;
+        }
+
+        if (!silent) openSettingsModal();
       } catch (err) {
-        alert('同步失敗，請確認 Apps Script Web App 網址是否正確並設為「所有人皆可存取」：' + err.message);
+        render();
+        if (!silent) {
+          alert('同步失敗，請確認 Apps Script Web App 網址是否正確並設為「所有人皆可存取」：' + err.message);
+        }
       } finally {
+        isSyncing = false;
         icon.classList.remove('animate-spin');
         btn.disabled = false;
       }
@@ -998,12 +1036,13 @@ ${md.slice(0, 4500)}`;
     document.getElementById('closeSettingsBtn').addEventListener('click', () => {
       document.getElementById('settingsModal').classList.add('hidden');
     });
-    document.getElementById('syncNowBtn').addEventListener('click', syncFromGoogleSheets);
+    document.getElementById('syncNowBtn').addEventListener('click', () => syncFromGoogleSheets(false));
     document.getElementById('saveSettingsBtn').addEventListener('click', () => {
       config.gasUrl = document.getElementById('gasUrlInput').value.trim();
       config.geminiKey = document.getElementById('geminiKeyInput').value.trim();
       localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(config));
       document.getElementById('settingsModal').classList.add('hidden');
+      if (config.gasUrl) syncFromGoogleSheets(false);
     });
     document.getElementById('resetCacheBtn').addEventListener('click', () => {
       if (confirm('確定要將本機快取重置回試算表初始快照嗎？')) {
@@ -1032,12 +1071,22 @@ ${md.slice(0, 4500)}`;
       document.getElementById('addModal').classList.remove('hidden');
     }
 
-    // Register Service Worker for PWA installability
+    // Force update Service Worker so latest JS & auto-sync take effect immediately
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').then(reg => reg.update()).catch(() => {});
     }
 
     render();
+
+    // Auto-sync on every page open & whenever switching back to the App on mobile/desktop
+    if (config.gasUrl) {
+      syncFromGoogleSheets(true);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && config.gasUrl && (Date.now() - lastSyncTs > 15000)) {
+        syncFromGoogleSheets(true);
+      }
+    });
   </script>
 </body>
 </html>
