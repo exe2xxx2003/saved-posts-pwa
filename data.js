@@ -1,4 +1,4 @@
-// Synced from Google Sheet 存貼文 (18-column schema with 城市/區域/具體地址)
+// Synced from Google Sheet 存貼文 (45 valid posts as of 2026-11-29)
 window.INITIAL_POSTS = [
     {
         "id":  1,
@@ -12,6 +12,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "抹茶風味受到產區環境、生產條件與茶師拼配影響而變化萬千，建議新手先從市面上廣為人知的品牌入門嘗試，再逐步探索不同產區與樹種特色，找到最適合自己口味的抹茶。",
         "category":  "美食",
         "city":  "",
+        "district":  "",
         "address":  "",
         "status":  "完成（含 4 張圖）",
         "driveId":  "10rGeXhf2m5JknW3HsIJSi5ZRbfoRvRTe",
@@ -33,7 +34,7 @@ window.INITIAL_POSTS = [
         "places":  [
 
                    ],
-        "district":  ""
+        "note":  ""
     },
     {
         "id":  2,
@@ -47,6 +48,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "京都楓葉季有許多採特別公開制或夜間點燈的精緻寺院庭園（如醍醐寺、平等院夜楓、直指庵、白龍園等），規劃多日賞楓行程時，出發前應先確認各景點當年度的開放情形，並依自身腳力與步調適度取捨，避免過度密集造成審美疲勞。",
         "category":  "旅遊景點",
         "city":  "京都",
+        "district":  "伏見區・宇治・左京區",
         "address":  "📍 醍醐寺：日本京都市伏見區\n📍 平等院：日本京都府宇治市\n📍 直指庵：日本京都市右京區\n📍 白龍園：日本京都市左京區\n📍 南禪寺 天授庵：日本京都市左京區\n📍 東寺：日本京都市南區",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1zhSDbj4puMkQBaALs4X-fjh-duuep72Q",
@@ -97,7 +99,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E6%9D%B1%E5%AF%BA%20%E6%97%A5%E6%9C%AC%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8D%80"
                        }
                    ],
-        "district":  "伏見區・宇治・左京區"
+        "note":  ""
     },
     {
         "id":  3,
@@ -111,6 +113,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "京都嵐山與小倉山在秋季會展現滿山紅黃交織的壯麗楓紅景致，是規劃京都秋季賞楓旅遊的代表性景點。",
         "category":  "旅遊景點",
         "city":  "京都",
+        "district":  "右京區・嵐山",
         "address":  "📍 嵐山：日本京都市右京區嵐山\n📍 小倉山：日本京都市右京區嵯峨",
         "status":  "完成（含 1 張圖）",
         "driveId":  "1gD4jnTvuWZ9z0Cab3177rotaPb5LwtOV",
@@ -138,7 +141,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E5%B0%8F%E5%80%89%E5%B1%B1%20%E6%97%A5%E6%9C%AC%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8D%80%E5%B5%AF%E5%B3%A8"
                        }
                    ],
-        "district":  "右京區・嵐山"
+        "note":  ""
     },
     {
         "id":  4,
@@ -152,6 +155,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "使用新版 Claude Opus 5.5 時應捨棄過去繁瑣的提示習慣，將強度預設為「中等」，並在一開始就附上圖表、直接講明目標與成品需求，既能加快回覆速度也能維持高品質輸出。",
         "category":  "App工具",
         "city":  "",
+        "district":  "",
         "address":  "",
         "status":  "完成（含 2 張圖）",
         "driveId":  "1COcWep9iYxL87Fh9A70EvfM3DsVOx0LV",
@@ -171,7 +175,7 @@ window.INITIAL_POSTS = [
         "places":  [
 
                    ],
-        "district":  ""
+        "note":  ""
     },
     {
         "id":  5,
@@ -185,6 +189,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "吉野山憑藉三萬株櫻花與四區接力綻放的山勢奇景成為此生必看絕景，建議旅客掌握 4 月上旬至中旬花期並留意即時花況，於上午 9 點前著輕便運動鞋入山，並安排停留至夜間欣賞點燈。",
         "category":  "旅遊景點",
         "city":  "奈良",
+        "district":  "吉野町",
         "address":  "📍 吉野山：日本奈良縣吉野郡吉野町\n📍 金峯山寺：日本奈良縣吉野郡吉野町吉野山\n📍 吉水神社：日本奈良縣吉野郡吉野町吉野山\n📍 花矢倉展望台：日本奈良縣吉野郡吉野町吉野山",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1M0EUaiPoq2-H1Sm1Im-jQdbvKkdLy3OE",
@@ -225,7 +230,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E8%8A%B1%E7%9F%A2%E5%80%89%E5%B1%95%E6%9C%9B%E5%8F%B0%20%E6%97%A5%E6%9C%AC%E5%A5%88%E8%89%AF%E7%B8%A3%E5%90%89%E9%87%8E%E9%83%A1%E5%90%89%E9%87%8E%E7%94%BA%E5%90%89%E9%87%8E%E5%B1%B1"
                        }
                    ],
-        "district":  "吉野町"
+        "note":  ""
     },
     {
         "id":  6,
@@ -239,6 +244,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "燕岳是日本表銀座縱走路線上極具代表性的花崗岩山岳，推薦計畫在夏秋前往日本北阿爾卑斯登山的旅人先收藏這份地形與地質基礎知識，以便更深入認識這座「雲上博物館」。",
         "category":  "登山戶外",
         "city":  "長野",
+        "district":  "安曇野市",
         "address":  "📍 燕岳：日本長野縣安曇野市（飛驒山脈）\n📍 燕山莊：日本長野縣安曇野市穂高牧\n📍 合戰小屋：日本長野縣安曇野市表銀座縱走線",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1N6bX1s1T-exO6XZCbuMjybOk12Aja2L-",
@@ -274,7 +280,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E5%90%88%E6%88%B0%E5%B0%8F%E5%B1%8B%20%E6%97%A5%E6%9C%AC%E9%95%B7%E9%87%8E%E7%B8%A3%E5%AE%89%E6%9B%87%E9%87%8E%E5%B8%82%E8%A1%A8%E9%8A%80%E5%BA%A7%E7%B8%B1%E8%B5%B0%E7%B7%9A"
                        }
                    ],
-        "district":  "安曇野市"
+        "note":  ""
     },
     {
         "id":  7,
@@ -288,6 +294,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "Google Chrome 開源的 Modern Web Guidance 讓 AI 在寫網頁前先查詢並遵循官方現代網頁開發指南，能有效減少踩坑並顯著提升各項檢查通過率。建議使用 Claude Code、Codex CLI 或 Antigravity CLI 進行網頁開發時搭配此技能包，以確保程式碼符合現代規範與瀏覽器支援要求。",
         "category":  "3C科技",
         "city":  "",
+        "district":  "",
         "address":  "",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1HwjBLgK61eNgh8hHUFVskT28HrggNCoz",
@@ -309,7 +316,7 @@ window.INITIAL_POSTS = [
         "places":  [
 
                    ],
-        "district":  ""
+        "note":  ""
     },
     {
         "id":  8,
@@ -323,6 +330,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "茅乃舍各款高湯包皆為天然無添加且料理方式簡易，料理新手與高手可依原味、減鹽、素食或濃郁魚介等飲食需求照本篇規格挑選，並可趁日本連線期間搭配滿額優惠入手。",
         "category":  "購物好物",
         "city":  "",
+        "district":  "",
         "address":  "",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1kuDMJbSdfHup8W2Hj_YITWqr1Vgb_JXZ",
@@ -344,7 +352,7 @@ window.INITIAL_POSTS = [
         "places":  [
 
                    ],
-        "district":  ""
+        "note":  ""
     },
     {
         "id":  9,
@@ -358,6 +366,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "作者大力推薦這間隱藏在京都西陣巷弄中的高品質抹茶專賣店，無論是酥脆濃郁的抹茶菠蘿泡芙或充滿秋意的季節甜點盤都極具水準，是重度抹茶控前往京都旅遊時值得造訪並再次回訪的口袋名單。",
         "category":  "美食",
         "city":  "京都",
+        "district":  "上京區・西陣",
         "address":  "📍 SHU HA RI KYOTO：日本京都市上京區西陣ろおじ（浄福寺西1路地）",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1UIPw1JERtvG91xtrJ6w832Gv3njTpk-f",
@@ -383,7 +392,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=SHU%20HA%20RI%20KYOTO%20%E6%97%A5%E6%9C%AC%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8A%E4%BA%AC%E5%8D%80%E8%A5%BF%E9%99%A3%E3%82%8D%E3%81%8A%E3%81%98%EF%BC%88%E6%B5%84%E7%A6%8F%E5%AF%BA%E8%A5%BF1%E8%B7%AF%E5%9C%B0%EF%BC%89"
                        }
                    ],
-        "district":  "上京區・西陣"
+        "note":  ""
     },
     {
         "id":  10,
@@ -397,6 +406,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "小仙島的漢方奶茶因配方講究而採固定甜度，僅開放選擇正常冰或去冰，前往消費時建議直接依照店家設定的配方比例點餐品嚐。",
         "category":  "美食",
         "city":  "台南",
+        "district":  "台南市區",
         "address":  "📍 小仙島 漢方茶飲：台灣台南市",
         "status":  "完成（含 1 張圖）",
         "driveId":  "1Ql46DvT4yircF9ofVBMH1wc5hua4Woyh",
@@ -419,7 +429,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E5%B0%8F%E4%BB%99%E5%B3%B6%20%E6%BC%A2%E6%96%B9%E8%8C%B6%E9%A3%B2%20%E5%8F%B0%E7%81%A3%E5%8F%B0%E5%8D%97%E5%B8%82"
                        }
                    ],
-        "district":  "台南市區"
+        "note":  ""
     },
     {
         "id":  11,
@@ -433,6 +443,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "到御茶水採購滑雪裝備可依據對語言、專業度與服務距離的偏好選擇店家：想找折扣可選 FUSO、需專業建議選 Murasaki Sports、想無壓力自逛則可選 Victoria 或有中文支援的 The Sun。",
         "category":  "購物好物",
         "city":  "東京",
+        "district":  "千代田區・御茶水",
         "address":  "📍 Murasaki Sports 御茶水店：東京都千代田區神田小川町\n📍 FUSO SKI \u0026 BOOTSTUNE：東京都千代田區神田小川町\n📍 Victoria 御茶水本店：東京都千代田區神田小川町\n📍 The Sun 滑雪用品店：東京都千代田區神田小川町",
         "status":  "完成（含 0 張圖）",
         "driveId":  "",
@@ -469,7 +480,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=The%20Sun%20%E6%BB%91%E9%9B%AA%E7%94%A8%E5%93%81%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8D%80%E7%A5%9E%E7%94%B0%E5%B0%8F%E5%B7%9D%E7%94%BA"
                        }
                    ],
-        "district":  "千代田區・御茶水"
+        "note":  ""
     },
     {
         "id":  12,
@@ -483,6 +494,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "使用 AI 工具如同去市場買菜，沒有哪一家在所有項目都最好，應根據不同任務需求分開挑選合適的模型，最貴的高分模型不必天天使用，才能兼顧成效與荷包。",
         "category":  "App工具",
         "city":  "",
+        "district":  "",
         "address":  "",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1aGlciSAsAiihol0lXe-iwkDWHyfp1HJr",
@@ -504,7 +516,7 @@ window.INITIAL_POSTS = [
         "places":  [
 
                    ],
-        "district":  ""
+        "note":  ""
     },
     {
         "id":  13,
@@ -518,6 +530,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "整理 11 月中旬台灣多間連鎖手搖飲品牌的新品上市日期、品項名稱與售價資訊，方便手搖飲愛好者挑選當日想喝的新品，並可持續關注作者後續於留言區補充的實際試喝心得。",
         "category":  "美食",
         "city":  "",
+        "district":  "",
         "address":  "",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1JpxwdqVG_c4AL-wneKJnQWWKF2nM56zS",
@@ -539,7 +552,7 @@ window.INITIAL_POSTS = [
         "places":  [
 
                    ],
-        "district":  ""
+        "note":  ""
     },
     {
         "id":  14,
@@ -553,6 +566,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "安排富士山周邊旅遊與拍照時，務必把握早晨順光且人潮較少的黃金時段（多數景點建議上午8至10點前抵達），並避開中午12點至下午4點的逆光與擁擠時段。行前應先確認天氣能見度、季節花況與富士急巴士等交通時刻表，並善用遊客專屬優惠券節省購物旅費。",
         "category":  "旅遊景點",
         "city":  "富士山",
+        "district":  "河口湖・富士吉田",
         "address":  "📍 河口湖：日本山梨縣富士河口湖町\n📍 山中湖：日本山梨縣山中湖村\n📍 下吉田商店街（天梯小鎮）：日本山梨縣富士吉田市下吉田\n📍 新倉富士淺間神社：日本山梨縣富士吉田市淺間\n📍 忍野八海：日本山梨縣忍野村\n📍 大石公園：日本山梨縣富士河口湖町大石",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1seK6xvIVGlPMFBL6cxZjihTA_qtz8PNw",
@@ -603,7 +617,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E5%A4%A7%E7%9F%B3%E5%85%AC%E5%9C%92%20%E6%97%A5%E6%9C%AC%E5%B1%B1%E6%A2%A8%E7%B8%A3%E5%AF%8C%E5%A3%AB%E6%B2%B3%E5%8F%A3%E6%B9%96%E7%94%BA%E5%A4%A7%E7%9F%B3"
                        }
                    ],
-        "district":  "河口湖・富士吉田"
+        "note":  ""
     },
     {
         "id":  15,
@@ -617,6 +631,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "畫 PCB 時優先選用成本低、良率高的通孔（常用 0.3／0.6 mm）並預設過孔蓋油，切勿將未處理的過孔直接打在 SMD 焊盤上以免空焊，必要時才採用樹脂塞孔或改用較高成本的盲埋孔製程。",
         "category":  "3C科技",
         "city":  "",
+        "district":  "",
         "address":  "",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1Gzz02lHrH-Wa4w8gD0hpSI_BmdlyMBb0",
@@ -638,7 +653,7 @@ window.INITIAL_POSTS = [
         "places":  [
 
                    ],
-        "district":  ""
+        "note":  ""
     },
     {
         "id":  16,
@@ -652,6 +667,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "12 月至 5 月底前往鳥取車站的旅客，強烈推薦早點造訪站前的甘味屋老店，品嚐超高 CP 值的季節限定草莓大福與各式混搭和菓子。",
         "category":  "美食",
         "city":  "鳥取",
+        "district":  "鳥取站前",
         "address":  "📍 甘味屋 (AmamiYa) 鳥取站前和菓子老店：鳥取車站前",
         "status":  "完成（含 4 張圖）",
         "driveId":  "16asoKA_JMGI3TGAGltRQvzBaQZ_J5t7g",
@@ -677,7 +693,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E7%94%98%E5%91%B3%E5%B1%8B%20(AmamiYa)%20%E9%B3%A5%E5%8F%96%E7%AB%99%E5%89%8D%E5%92%8C%E8%8F%93%E5%AD%90%E8%80%81%E5%BA%97%20%E9%B3%A5%E5%8F%96%E8%BB%8A%E7%AB%99%E5%89%8D"
                        }
                    ],
-        "district":  "鳥取站前"
+        "note":  ""
     },
     {
         "id":  17,
@@ -691,6 +707,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "位於板橋裕民街的阿原生魚片推出500元全鮭魚組合（鮭魚18片＋鮭魚肚9片），深受客人喜愛，建議有興趣的民眾可直接截圖預訂並追蹤店家帳號。",
         "category":  "美食",
         "city":  "新北",
+        "district":  "板橋區",
         "address":  "📍 阿原生魚片：新北市板橋區裕民街27號",
         "status":  "完成（含 2 張圖）",
         "driveId":  "1ebrvp-JUgZio9mW-ci8G4BBUqpq0fduW",
@@ -714,7 +731,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E9%98%BF%E5%8E%9F%E7%94%9F%E9%AD%9A%E7%89%87%20%E6%96%B0%E5%8C%97%E5%B8%82%E6%9D%BF%E6%A9%8B%E5%8D%80%E8%A3%95%E6%B0%91%E8%A1%9727%E8%99%9F"
                        }
                    ],
-        "district":  "板橋區"
+        "note":  ""
     },
     {
         "id":  18,
@@ -728,6 +745,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "適合喜愛高品質日本米與精緻日式咖哩的饕客前往，主推外酥內多汁的唐揚雞，加上可無限續加日本米，極具吸引力。",
         "category":  "美食",
         "city":  "台北",
+        "district":  "松山區・民生社區",
         "address":  "📍 トリアエズ：台北市松山區民生社區",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1vlCo81LYzDjO0cGIAmpMcxKXWK7YpBXh",
@@ -753,7 +771,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E3%83%88%E3%83%AA%E3%82%A2%E3%82%A8%E3%82%BA%20%E5%8F%B0%E5%8C%97%E5%B8%82%E6%9D%BE%E5%B1%B1%E5%8D%80%E6%B0%91%E7%94%9F%E7%A4%BE%E5%8D%80"
                        }
                    ],
-        "district":  "松山區・民生社區"
+        "note":  ""
     },
     {
         "id":  19,
@@ -767,6 +785,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "多住幾晚山屋、不急著下山的登山節奏更能感受高山日出日落與山林風景；若日本高山經驗尚淺，建議先從立山連峰入門，不一定要挑戰險峻的劍岳也能飽覽北阿爾卑斯壯闊景色。",
         "category":  "登山戶外",
         "city":  "富山",
+        "district":  "立山町・室堂",
         "address":  "📍 室堂\n📍 立山連峰（雄山、大汝山、富士ノ折立、真砂岳、別山）\n📍 劍岳\n📍 劍山莊\n📍 劍御前小屋\n📍 雷鳥莊",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1e7zypZWkyCLDac_jo5sHbK-9sEuP1Zq3",
@@ -817,7 +836,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E9%9B%B7%E9%B3%A5%E8%8E%8A"
                        }
                    ],
-        "district":  "立山町・室堂"
+        "note":  ""
     },
     {
         "id":  20,
@@ -831,6 +850,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "用 AI 輔助開發 App 或網頁介面時，直接指定這 24 種 UI 動態效果的中英文標準名稱，能更精準地控制互動細節並顯著提升成品的專業質感。",
         "category":  "3C科技",
         "city":  "",
+        "district":  "",
         "address":  "",
         "status":  "完成（含 2 張圖）",
         "driveId":  "10QBpkZzPpldmUH2flY9WFsMTQPcNnakU",
@@ -850,7 +870,7 @@ window.INITIAL_POSTS = [
         "places":  [
 
                    ],
-        "district":  ""
+        "note":  ""
     },
     {
         "id":  21,
@@ -864,6 +884,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "Santnerpasshütte 雖然物資補給不易且須步行健行抵達，但建築設計、景觀視野與食宿機能皆十分完善。計畫前往多洛米蒂健行並入住此懸崖山屋的山友，務必提前透過官網預訂並留意 7 天內付訂金及熱水澡另計費等規範。",
         "category":  "登山戶外",
         "city":  "多洛米蒂",
+        "district":  "Catinaccio 山區",
         "address":  "📍 Santnerpasshütte：義大利多洛米蒂 (Dolomites)，海拔 2,734 m",
         "status":  "完成（含 3 張圖）",
         "driveId":  "1n3p9sAprC24fih6CdELQSujyZaU3XHF1",
@@ -888,7 +909,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Santnerpassh%C3%BCtte%20%E7%BE%A9%E5%A4%A7%E5%88%A9%E5%A4%9A%E6%B4%9B%E7%B1%B3%E8%92%82%20(Dolomites)%EF%BC%8C%E6%B5%B7%E6%8B%94%202%2C734%20m"
                        }
                    ],
-        "district":  "Catinaccio 山區"
+        "note":  ""
     },
     {
         "id":  22,
@@ -902,6 +923,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "造訪日本岐阜縣飛驒高山時，推薦體驗穿梭在溪谷與舊鐵道間的鐵道單車（Gattan Go!!），感受沿途美麗浪漫的自然風光。",
         "category":  "旅遊景點",
         "city":  "飛驒高山",
+        "district":  "飛驒市・神岡町",
         "address":  "📍 レールマウンテンバイク Gattan Go!!：日本岐阜縣飛驒市",
         "status":  "完成（含 3 張圖）",
         "driveId":  "17xrh6ty3pMiWyjr_Mlhsg8QtolCAUI5X",
@@ -926,7 +948,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E3%83%AC%E3%83%BC%E3%83%AB%E3%83%9E%E3%82%A6%E3%83%B3%E3%83%86%E3%83%B3%E3%83%90%E3%82%A4%E3%82%AF%20Gattan%20Go!!%20%E6%97%A5%E6%9C%AC%E5%B2%90%E9%98%9C%E7%B8%A3%E9%A3%9B%E9%A9%92%E5%B8%82"
                        }
                    ],
-        "district":  "飛驒市・神岡町"
+        "note":  ""
     },
     {
         "id":  23,
@@ -940,6 +962,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "位於新北三重的日式刨冰專賣店，除了道地日式刨冰外，冬季亦供應熱葛湯、蕨餅與甜點咖啡，四季皆宜造訪。",
         "category":  "美食",
         "city":  "新北",
+        "district":  "三重區",
         "address":  "📍 麓日式刨冰專門店：新北市三重區溪尾街360號",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1T9p_gN5_bxScPHvqo84F62-8YMdobkkn",
@@ -965,7 +988,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E9%BA%93%E6%97%A5%E5%BC%8F%E5%88%A8%E5%86%B0%E5%B0%88%E9%96%80%E5%BA%97%20%E6%96%B0%E5%8C%97%E5%B8%82%E4%B8%89%E9%87%8D%E5%8D%80%E6%BA%AA%E5%B0%BE%E8%A1%97360%E8%99%9F"
                        }
                    ],
-        "district":  "三重區"
+        "note":  ""
     },
     {
         "id":  24,
@@ -979,6 +1002,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "若喜歡吃蕨餅且正好人在京都，非常推薦前往河原町附近購買「とろり天使のわらびもち」，入口即化的口感與大方給料的黃豆粉、抹茶粉絕對值得一試。",
         "category":  "美食",
         "city":  "京都",
+        "district":  "中京區・河原町",
         "address":  "📍 とろり天使のわらびもち：京都河原町附近（祇園四条往愛電王的路上）",
         "status":  "完成（含 4 張圖）",
         "driveId":  "11TIbNiZPG6sJoMiqt7C6tRNUytqM96kE",
@@ -1004,7 +1028,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E3%81%A8%E3%82%8D%E3%82%8A%E5%A4%A9%E4%BD%BF%E3%81%AE%E3%82%8F%E3%82%89%E3%81%B3%E3%82%82%E3%81%A1%20%E4%BA%AC%E9%83%BD%E6%B2%B3%E5%8E%9F%E7%94%BA%E9%99%84%E8%BF%91%EF%BC%88%E7%A5%87%E5%9C%92%E5%9B%9B%E6%9D%A1%E5%BE%80%E6%84%9B%E9%9B%BB%E7%8E%8B%E7%9A%84%E8%B7%AF%E4%B8%8A%EF%BC%89"
                        }
                    ],
-        "district":  "中京區・河原町"
+        "note":  ""
     },
     {
         "id":  25,
@@ -1018,6 +1042,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "Google AI Studio 原生 Android 構建模式實現了從一句提示詞到產出 Kotlin＋Compose 專案、串接 Firebase 防護、雲端模擬器除錯及自動簽署 .aab 上架包的全流程自動化，非常適合獨立開發者免裝環境快速打造個人手機小工具。",
         "category":  "App工具",
         "city":  "",
+        "district":  "",
         "address":  "",
         "status":  "完成（含 3 張圖）",
         "driveId":  "",
@@ -1035,7 +1060,7 @@ window.INITIAL_POSTS = [
         "places":  [
 
                    ],
-        "district":  ""
+        "note":  ""
     },
     {
         "id":  26,
@@ -1049,6 +1074,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "登米神社超人氣的啞鈴造型肌肉御守將於元旦現場限定500體開賣，不支援遠端郵購，想收藏的民眾需於元旦當天親自造訪神社參拜領取。",
         "category":  "旅遊景點",
         "city":  "宮城",
+        "district":  "登米市",
         "address":  "📍 登米神社：日本宮城縣登米市",
         "status":  "完成（含 3 張圖）",
         "driveId":  "14UKX5fyJOzCat3TZ_AmUhmE7knvA7qZn",
@@ -1073,7 +1099,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E7%99%BB%E7%B1%B3%E7%A5%9E%E7%A4%BE%20%E6%97%A5%E6%9C%AC%E5%AE%AE%E5%9F%8E%E7%B8%A3%E7%99%BB%E7%B1%B3%E5%B8%82"
                        }
                    ],
-        "district":  "登米市"
+        "note":  ""
     },
     {
         "id":  27,
@@ -1087,6 +1113,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "若開發手機或桌面 App 需要免費、低延遲且保護隱私的語音功能，推薦採用 Apache 2.0 開源的 sherpa-onnx 框架，不需連網即可在本機一次搞定語音轉文字、語音合成、語者辨識與背景降噪。",
         "category":  "3C科技",
         "city":  "",
+        "district":  "",
         "address":  "",
         "status":  "完成（含 1 張圖）",
         "driveId":  "",
@@ -1104,7 +1131,7 @@ window.INITIAL_POSTS = [
         "places":  [
 
                    ],
-        "district":  ""
+        "note":  ""
     },
     {
         "id":  28,
@@ -1118,6 +1145,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "前往京都旅遊時，不妨隨意探索街邊的在地日式鐵板與味噌料理小店，常能收穫意想之外的滑嫩美味。",
         "category":  "美食",
         "city":  "京都",
+        "district":  "京都市區",
         "address":  "",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1UyJ09DkyXGDxEdijeun_xZE3jx5h0rkT",
@@ -1138,7 +1166,7 @@ window.INITIAL_POSTS = [
         "places":  [
 
                    ],
-        "district":  "京都市區"
+        "note":  ""
     },
     {
         "id":  29,
@@ -1152,6 +1180,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "若前往東京池袋自由行，推薦收藏並探訪排隊名店「yellow 池袋」，體驗切開半熟蛋包飯的療癒美味與讓人倍感窩心的日式服務。",
         "category":  "美食",
         "city":  "東京",
+        "district":  "豐島區・池袋",
         "address":  "📍 yellow 池袋：東京都豐島區東池袋 1-27-5",
         "status":  "完成（含 1 張圖）",
         "driveId":  "17D2UqJ7He_Df90JsJxA14gSlr54ARZR7",
@@ -1174,7 +1203,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=yellow%20%E6%B1%A0%E8%A2%8B%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E8%B1%90%E5%B3%B6%E5%8D%80%E6%9D%B1%E6%B1%A0%E8%A2%8B%201-27-5"
                        }
                    ],
-        "district":  "豐島區・池袋"
+        "note":  ""
     },
     {
         "id":  30,
@@ -1188,6 +1217,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "北台灣泡湯選擇從免費公共浴室到千元星級飯店一應俱全：小資族首推礁溪與北投 80～150 元不限時平假日同價湯屋／大眾池，假日出遊可避開價差高達 200～300 元的飯店，出發前務必先確認是否需穿泳衣、自備毛巾及泡湯時數限制。",
         "category":  "旅遊景點",
         "city":  "台北",
+        "district":  "北投・陽明山・礁溪・烏來・金山",
         "address":  "📍 冷水坑公共浴室：台北市士林區陽明山冷水坑\n📍 磺港公共浴室：新北市金山區磺港路\n📍 湯圍風呂（湯圍溝溫泉公園）：宜蘭縣礁溪鄉德陽路99-11號\n📍 北投青磺名湯（瀧乃湯）：台北市北投區光明路244號\n📍 皇池溫泉御膳館／川湯溫泉：台北市北投區行義路\n📍 馬槽花藝村：台北市士林區竹子湖路251巷20號\n📍 烏來名湯溫泉會館：新北市烏來區啦卡路36號\n📍 北投麗禧溫泉酒店：台北市北投區幽雅路30號",
         "status":  "完成（含 7 張圖）",
         "driveId":  "",
@@ -1244,7 +1274,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E5%8C%97%E6%8A%95%E9%BA%97%E7%A6%A7%E6%BA%AB%E6%B3%89%E9%85%92%E5%BA%97%20%E5%8F%B0%E5%8C%97%E5%B8%82%E5%8C%97%E6%8A%95%E5%8D%80%E5%B9%BD%E9%9B%85%E8%B7%AF30%E8%99%9F"
                        }
                    ],
-        "district":  "北投・陽明山・礁溪・烏來・金山"
+        "note":  ""
     },
     {
         "id":  31,
@@ -1258,6 +1288,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "位於東京表參道的 tonkatsu.jp 提供極致軟嫩、入口即化的優質炸豬排，被饕客譽為仙級美味，非常推薦前往東京旅遊時朝聖。",
         "category":  "美食",
         "city":  "東京",
+        "district":  "港區・表參道",
         "address":  "📍 tonkatsu.jp Omotesando：Tokyo, Minato City, Kita-Aoyama, 3 Chome−9−9 1F",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1xDJmljjRd9gO5HojjSv570jI_uPJLYwQ",
@@ -1282,7 +1313,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=tonkatsu.jp%20Omotesando%20Tokyo%2C%20Minato%20City%2C%20Kita-Aoyama%2C%203%20Chome%E2%88%929%E2%88%929%201F"
                        }
                    ],
-        "district":  "港區・表參道"
+        "note":  ""
     },
     {
         "id":  32,
@@ -1296,6 +1327,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "嘉義擁有許多極具特色的手刷抹茶與甜點專賣店，不論是喜愛傳統京都氛圍、季節限定甜點或創新風味抹茶拿鐵的抹茶控都不容錯過。",
         "category":  "美食",
         "city":  "嘉義",
+        "district":  "嘉義市區",
         "address":  "📍 京製茶 Kyo Cha\n📍 堀川茶事\n📍 palette matcha\n📍 銀幔珠抹茶所",
         "status":  "完成（含 4 張圖）",
         "driveId":  "1kFd3eWo_2m2n7cjqPtbpQns3RLXFShw1",
@@ -1335,7 +1367,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E9%8A%80%E5%B9%94%E7%8F%A0%E6%8A%B9%E8%8C%B6%E6%89%80"
                        }
                    ],
-        "district":  "嘉義市區"
+        "note":  ""
     },
     {
         "id":  33,
@@ -1349,6 +1381,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "Umios 丸雪蟹罐頭以約 ¥340 的親民價格提供免剝殼的真實深海雪蟹肉與蟹膏，無論拌飯、炒飯或烤奶油吐司都極致美味，到沖繩 AEON 等日本超市逛街時務必列入罐頭區必買伴手禮清單。",
         "category":  "購物好物",
         "city":  "沖繩",
+        "district":  "那霸市",
         "address":  "📍 AEON 那霸店 (イオン那覇店)：日本沖繩縣那霸市金城5-10-2",
         "status":  "完成（含 4 張圖）",
         "driveId":  "",
@@ -1370,7 +1403,7 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=AEON%20%E9%82%A3%E9%9C%B8%E5%BA%97%20(%E3%82%A4%E3%82%AA%E3%83%B3%E9%82%A3%E8%A6%87%E5%BA%97)%20%E6%97%A5%E6%9C%AC%E6%B2%96%E7%B9%A9%E7%B8%A3%E9%82%A3%E9%9C%B8%E5%B8%82%E9%87%91%E5%9F%8E5-10-2"
                        }
                    ],
-        "district":  "那霸市"
+        "note":  ""
     },
     {
         "id":  34,
@@ -1384,6 +1417,7 @@ window.INITIAL_POSTS = [
         "conclusion":  "推薦安排長野一日遊行程，一次體驗戶隱神社的雪景與蕎麥麵、長野縣立美術館的現代美學以及善光寺的千年古剎文化。",
         "category":  "旅遊景點",
         "city":  "長野",
+        "district":  "長野市・戶隱",
         "address":  "📍 戶隱神社：長野車站對面搭乘巴士前往\n📍 長野縣立美術館：日本長野縣長野市\n📍 善光寺：日本長野縣長野市",
         "status":  "完成（含 4 張圖）",
         "driveId":  "14pZBP3ZsfX0FU_DFs9W2LoY8rbEpwlIQ",
@@ -1419,6 +1453,503 @@ window.INITIAL_POSTS = [
                            "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E5%96%84%E5%85%89%E5%AF%BA%20%E6%97%A5%E6%9C%AC%E9%95%B7%E9%87%8E%E7%B8%A3%E9%95%B7%E9%87%8E%E5%B8%82"
                        }
                    ],
-        "district":  "長野市・戶隱"
+        "note":  ""
+    },
+    {
+        "id":  35,
+        "rowNumber":  36,
+        "time":  "11/27/2026",
+        "url":  "https://www.threads.com/@fattsai/post/DgOu58bGGJa",
+        "source":  "Threads",
+        "author":  "@fattsai",
+        "title":  "東京日本橋清寿軒爆餡銅鑼燒",
+        "summary":  "📋 完整重點整理：1. 店家背景：位於東京日本橋、傳承超過165年的老字號和菓子店「清寿軒」，曾獲選日本美食評鑑網站食べログ百名店。 2. 圖片與招牌商品：圖片展示疊放的厚實爆餡銅鑼燒，並標註為「中午前就會賣完、松子（マツコ）也絕讚的銅鑼燒」。店家嚴選北海道產紅豆慢煮4至5小時製成粒餡，搭配蓬鬆濕潤餅皮，份量十足。 3. 限定品項與價格：銅鑼燒小判300日圓、大判320日圓；另有「栗饅頭」320日圓（包入整顆栗子、每組限購6個、僅限店頭販售且無法網購或預約）及小倉最中、栗最中280日圓；盒裝價格依作者標示與引用原貼文略有差異，購買時建議以現場為準。 4. 排隊與購買技巧（含作者續篇補充）：平日開店前15分鐘已有約15人排隊，開店時常超過30人且熱門品項中午前售完；銅鑼燒支援「1個即可電話預約（03-3661-0940）」並於下午取貨，亦可透過官方網路商店訂購以省去排隊時間。 5. 營業與交通資訊（含作者續篇補充）：距小傳馬町站步行約5分鐘、人形町站步行約6分鐘；營業時間為09:00至17:00（售完提早結束），週六、週日及國定假日公休；店內禁菸、可帶小孩、不可攜帶寵物、無專用停車場，輪椅使用建議事先確認。 💡 核心結論：東京日本橋百年名店「清寿軒」以爆餡北海道紅豆銅鑼燒與店頭限定栗子饅頭聞名，因週末公休且平日開門即大排長龍，建議安排平日造訪並善用電話預訂下午取貨。",
+        "conclusion":  "東京日本橋百年名店「清寿軒」以爆餡北海道紅豆銅鑼燒與店頭限定栗子饅頭聞名，因週末公休且平日開門即大排長龍，建議安排平日造訪並善用電話預訂下午取貨。",
+        "category":  "美食",
+        "city":  "東京",
+        "district":  "日本橋",
+        "address":  "📍 清寿軒：東京都中央区日本橋堀留町1-4-16 ピーコス日本橋ビル1F",
+        "status":  "完成（含 1 張圖）",
+        "driveId":  "1Bc8s8x_pLqIGHR-TqI3F1O20tEFChoBz",
+        "coverUrl":  "https://drive.google.com/thumbnail?id=1Bc8s8x_pLqIGHR-TqI3F1O20tEFChoBz\u0026sz=w800",
+        "images":  [
+                       "https://drive.google.com/thumbnail?id=1Bc8s8x_pLqIGHR-TqI3F1O20tEFChoBz\u0026sz=w800",
+                       "https://scontent-atl3-2.cdninstagram.com/v/t15.5256-10/903348206_3483388745174067_3391356704877548236_n.jpg?stp=dst-jpg_e15_tt6\u0026_nc_cat=111\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzNjY2NDE3ODY3MTA5NzM3Mg%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjY0MC5zZHIudmlkZW9fZmlyc3RfZnJhbWVfdGh1bWJuYWlsLkMzIn0%3D\u0026_nc_ohc=fVR2BdVnP0IQ7kNvwE7XKwQ\u0026_nc_oc=Adqhw1FDf_4xFmQLqL_MchP_SrZcErulB11j55EyR4OyrLu09dUtuMD_2tvS9Z2P7J0\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-2.cdninstagram.com\u0026_nc_gid=JGuWAFPBnAe6PhfG8ysT-w\u0026_nc_ss=7b389\u0026_nc_ct=RQosPBUIFQolBAAAAA\u0026oh=00_AQXCtMPDZovWp4louUP4-yKy_gVyLx7c9Jgw_rt2p-_-5w\u0026oe=6B0F7AF2"
+                   ],
+        "keywords":  [
+                         "東京美食",
+                         "日本橋",
+                         "清寿軒",
+                         "銅鑼燒",
+                         "和菓子"
+                     ],
+        "places":  [
+                       {
+                           "name":  "清寿軒",
+                           "address":  "東京都中央区日本橋堀留町1-4-16 ピーコス日本橋ビル1F",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E6%B8%85%E5%AF%BF%E8%BB%92%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B%E5%A0%80%E7%95%99%E7%94%BA1-4-16%20%E3%83%94%E3%83%BC%E3%82%B3%E3%82%B9%E6%97%A5%E6%9C%AC%E6%A9%8B%E3%83%93%E3%83%AB1F"
+                       }
+                   ],
+        "note":  ""
+    },
+    {
+        "id":  36,
+        "rowNumber":  37,
+        "time":  "11/27/2026",
+        "url":  "https://www.threads.com/@hsindydy/post/DgPkGIWE1o_",
+        "source":  "Threads",
+        "author":  "@hsindydy",
+        "title":  "Workman防風滑雪中層推薦",
+        "summary":  "📋 完整重點整理\n- 主文重點：原作者推薦 Workman 的防風抓毛大學T（エアロストレッチテクニカルスウェット），定價僅 1500 日圓。主打內部刷毛、外部防風，版型好看日常也可穿。口袋設計豐富且均附有拉鍊，胸前口袋方便收納護唇膏等小物，極力推薦赴日旅遊時前往大型 Workman 門市選購。\n- 影片與畫面細節：影片展示衣服標籤（日幣 1500 元）與試穿效果，親自示範兩側及胸前的拉鍊口袋實用性。影片末段展示 Workman 日本官網與搜尋高雄 Mitsui Shopping Park LaLaport 門市開幕的報導資訊。\n- 精選留言整理：\n1. @traveling_kuo：存\n💡 核心結論：Workman 此款防風刷毛衛衣具備高機能性與極高 CP 值（僅 1500 日圓），非常適合做為滑雪中層保暖穿搭。",
+        "conclusion":  "Workman 此款防風刷毛衛衣具備高機能性與極高 CP 值（僅 1500 日圓），非常適合做為滑雪中層保暖穿搭。",
+        "category":  "購物好物",
+        "city":  "",
+        "district":  "",
+        "address":  "",
+        "status":  "完成（含短影音＋1張圖）",
+        "driveId":  "1__eZSv-n0Swx60CLivWJNxERFv_BjOz6",
+        "coverUrl":  "https://drive.google.com/thumbnail?id=1__eZSv-n0Swx60CLivWJNxERFv_BjOz6\u0026sz=w800",
+        "images":  [
+                       "https://drive.google.com/thumbnail?id=1__eZSv-n0Swx60CLivWJNxERFv_BjOz6\u0026sz=w800",
+                       "https://scontent-ord5-1.cdninstagram.com/v/t15.5256-10/895914894_1906626594082932_7509225029437687472_n.jpg?stp=dst-jpg_e15_tt6\u0026_nc_cat=105\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzOTYwNjE0MTcyNjE4NjA0Nw%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuNjQwLnNkci52aWRlb19maXJzdF9mcmFtZV90aHVtYm5haWwuQzMifQ%3D%3D\u0026_nc_ohc=2HGkOevo404Q7kNvwFj26yF\u0026_nc_oc=AdpGOwdFbh2uyfJu-d4vPFFZAG1O8Ny_GoWVnVUrqkLj4YSIw8-xcziaVtvUwhtyetE\u0026_nc_zt=23\u0026_nc_ht=scontent-ord5-1.cdninstagram.com\u0026_nc_gid=C6UTjTvZ5MOj3Am0hyyPRg\u0026_nc_ss=7b389\u0026_nc_ct=RQosPBUIFQolBAAAAA\u0026oh=00_AQXEPRKNIvEjYLHxKD6L8218Y3yOVaze9r3iQ6mkLgRdGA\u0026oe=6B0F67C3"
+                   ],
+        "keywords":  [
+                         "Workman",
+                         "滑雪中層",
+                         "滑雪穿搭",
+                         "日本購物",
+                         "平價穿搭"
+                     ],
+        "places":  [
+
+                   ],
+        "note":  ""
+    },
+    {
+        "id":  37,
+        "rowNumber":  38,
+        "time":  "11/28/2026",
+        "url":  "https://www.threads.com/@chochoco_emiko/post/DgPu0H_Ixxv",
+        "source":  "Threads",
+        "author":  "@chochoco_emiko",
+        "title":  "日本全家日清和牛海鮮泡麵推薦",
+        "summary":  "📋 完整重點整理 1. 主文重點：作者看到 Threads 推薦後買了一盒和牛海鮮風味泡麵試吃，覺得驚為天人的好吃，隨後跑了兩家全家便利商店買光所有庫存，推薦大家看到可以直接入手。 2. 圖片內容：作者在超商泡麵架前懷抱 5 碗泡麵並比讚，商品為日本日清食品與 WAGYUMAFIA 聯名的「ULTRA ラ王 WAGYU SEAFOOD FLAVOR（和牛海鮮風味）」，包裝標示使用 0.7% 和牛脂。 3. 留言重點：原始資料未擷取到任何留言內容。 💡 核心結論：日清 ULTRA ラ王與 WAGYUMAFIA 聯名的和牛海鮮風味泡麵口碑極佳，於全家超商販售，是看到值得直接掃貨的人氣美食。",
+        "conclusion":  "日清 ULTRA ラ王與 WAGYUMAFIA 聯名的和牛海鮮風味泡麵口碑極佳，於全家超商販售，是看到值得直接掃貨的人氣美食。",
+        "category":  "美食",
+        "city":  "",
+        "district":  "",
+        "address":  "",
+        "status":  "完成（含 1 張圖）",
+        "driveId":  "11ahNXNY6eaiL3KeNUMOSFsM8E3aljjAM",
+        "coverUrl":  "https://drive.google.com/thumbnail?id=11ahNXNY6eaiL3KeNUMOSFsM8E3aljjAM\u0026sz=w800",
+        "images":  [
+                       "https://drive.google.com/thumbnail?id=11ahNXNY6eaiL3KeNUMOSFsM8E3aljjAM\u0026sz=w800",
+                       "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/932003509_17997282711114202_7637045777465466765_n.jpg?stp=cp6_dst-jpegr_e35_tt6\u0026_nc_cat=1\u0026ig_cache_key=NDAzOTY0OTU4Mzk0NjkwMzkyNg%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMzA3Mi5oZHIucmVndWxhcl9waG90by5DMyJ9\u0026_nc_ohc=h7YoFY-2GV4Q7kNvwGhNL7N\u0026_nc_oc=Ado2ukxeqR2xuw0I5tpGxjHfhRfNMx9wC6soZhxFvuz3T7rVtLCRf6FfhrBdJnFbxIQ\u0026_nc_zt=23\u0026se=-1\u0026_nc_ht=scontent-atl3-1.cdninstagram.com\u0026_nc_gid=5_5zdKrLy3j_cCHQUpxgBw\u0026_nc_ss=7c30f\u0026_nc_ct=RQosPBUIFQIlAgAAAA\u0026oh=00_AQVgFDc55VfjcsE4m5JA7axp6WkUVrybGQe5tMxBJso07Q\u0026oe=6B0F9AE9"
+                   ],
+        "keywords":  [
+                         "和牛海鮮泡麵",
+                         "日清ULTRAラ王",
+                         "WAGYUMAFIA",
+                         "日本全家",
+                         "超商美食"
+                     ],
+        "places":  [
+
+                   ],
+        "note":  ""
+    },
+    {
+        "id":  38,
+        "rowNumber":  39,
+        "time":  "11/28/2026",
+        "url":  "https://www.threads.com/@mingmingzi59/post/DgO-pzro2kl",
+        "source":  "Threads",
+        "author":  "@mingmingzi59",
+        "title":  "東京12家必吃甜點收藏清單",
+        "summary":  "📋 完整重點整理\n【主文與圖片重點】\n作者整理東京12家精選甜點店家清單：\n1. DOLCE TACUBO：米其林一星，推薦焦糖布丁與可麗露。\n2. noix de beurre：位於銀座三越B2，現烤費南雪外酥裏潤、香氣濃郁，泡芙、草莓塔與蒙布朗表現優異，提供伴手禮盒。\n3. 365日：代代木公園附近熱門麵包店，推薦香蕉蛋糕與巧克力珍珠包。\n4. Torunaju：在地社區貝果店，貝果具嚼勁，推薦無花果+奶酪+紅豆+毛豆組合。\n5. 治一郎：位在澀谷Sky旁，濃郁醇厚布丁。\n6. 淺草絲綢布丁：淺草寺周邊，入口即化綿密布丁。\n7. Échiré：奶油餅乾三明治，適合當伴手禮。\n8. Pâtisserie \u0026 Café DEL\u0027IMMO：夢幻芭菲杯。\n9. Brulee Merize：東京站人氣布丁塔。\n10. Freme La Terre Biei：伊勢丹人氣奶油夾心餅。\n11. Nanaya：青山抹茶專賣店，濃厚抹茶巧克力。\n12. Lobby Bar虎之門：位於31樓可俯瞰東京塔夜景。\n文中並提醒旅客可預先儲存觀光客專屬優惠券，結帳出示享額外折扣且不影響退稅。\n\n【重點留言】\n無擷取留言記錄。\n\n💡 核心結論\n此貼文精選東京12家涵蓋布丁、貝果、費南雪等各類特色甜點店，為赴東京自由行甜點控必收藏的口袋指南。",
+        "conclusion":  "此貼文精選東京12家涵蓋布丁、貝果、費南雪等各類特色甜點店，為赴東京自由行甜點控必收藏的口袋指南。",
+        "category":  "美食",
+        "city":  "東京",
+        "district":  "銀座",
+        "address":  "📍 DOLCE TACUBO：日本東京都\n📍 noix de beurre：日本東京都中央區銀座三越 B2F\n📍 365日：日本東京都澀谷區代代木公園附近\n📍 Torunaju：日本東京都\n📍 治一郎：日本東京都澀谷區（澀谷Sky旁）\n📍 淺草絲綢布丁：日本東京都台東區淺草寺附近\n📍 Échiré：日本東京都\n📍 Pâtisserie \u0026 Café DEL\u0027IMMO：日本東京都\n📍 Brulee Merize：日本東京都千代田區東京站\n📍 Freme La Terre Biei：日本東京都新宿區伊勢丹\n📍 Nanaya：日本東京都港區青山\n📍 Lobby Bar虎之門：日本東京都港區虎之門",
+        "status":  "完成（含 4 張圖）",
+        "driveId":  "1KoXnKO9WA7K8R8aUzhvX3aYZ9daKYtgF",
+        "coverUrl":  "https://drive.google.com/thumbnail?id=1KoXnKO9WA7K8R8aUzhvX3aYZ9daKYtgF\u0026sz=w800",
+        "images":  [
+                       "https://drive.google.com/thumbnail?id=1KoXnKO9WA7K8R8aUzhvX3aYZ9daKYtgF\u0026sz=w800",
+                       "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/930501195_17983692248962885_2068424384633682678_n.jpg?stp=dst-jpg_e35_tt6\u0026_nc_cat=101\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzOTQ0MTMzNzI2NTY2OTQ5NA%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9\u0026_nc_ohc=RhWQF7bJ3LMQ7kNvwHrQi-0\u0026_nc_oc=AdoK_aoesTUsd7AkbnqBLF-RFXcOOgr69schhwoSGFIMnFIfO7Jz4_hsLK6ovgnAz1A\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-1.cdninstagram.com\u0026_nc_gid=mdvw6UKbYd_-U_U0J0qf5g\u0026_nc_ss=7b389\u0026_nc_ct=RQosPBUIFQIlBAAAAA\u0026oh=00_AQXZitRtVQMzXpYnz2o9gMLJ0uinYeOHbWDZaGbmfVGD8Q\u0026oe=6B0FB8ED",
+                       "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/930415052_17983692266962885_9184889709041238922_n.jpg?stp=dst-jpg_e35_tt6\u0026_nc_cat=107\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzOTQ0MTMzNzQyNTAzNDIzNQ%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9\u0026_nc_ohc=C479-7ZILSAQ7kNvwEmBn4C\u0026_nc_oc=Adpl6WwF-sB3L1ZoxSlaOqYcM2xIulBLTRb0ru3rT6wvnz4cEkoPgEukpQ9RBujTNFo\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-2.cdninstagram.com\u0026_nc_gid=mdvw6UKbYd_-U_U0J0qf5g\u0026_nc_ss=7b389\u0026_nc_ct=RQosPBUIFQIlBAAAAA\u0026oh=00_AQVpLy27x2ULLKMitdikD7d36nayexHrOnf92d54YBcd1w\u0026oe=6B0FB7D8",
+                       "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/935031986_17983692230962885_6425448378229532512_n.jpg?stp=dst-jpg_e35_tt6\u0026_nc_cat=100\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzOTQ0MTMzNTQwMzI2NDk2Mw%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9\u0026_nc_ohc=T2b55osSBGgQ7kNvwE1yO3K\u0026_nc_oc=AdquCIaeGbbBBJpoFCdK7Y-1HEhZON8STb7jzUr4RY9l0t-S6CgDTqnzBmkEs1Qwv1o\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-2.cdninstagram.com\u0026_nc_gid=mdvw6UKbYd_-U_U0J0qf5g\u0026_nc_ss=7b389\u0026_nc_ct=RQosPBUIFQIlBAAAAA\u0026oh=00_AQW3n9JDcL__K4ODrIM3KAwlMGBZq4WL0Irl26KRZDuwBg\u0026oe=6B0FA858",
+                       "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/927548952_17983692218962885_6270081269277072817_n.jpg?stp=dst-jpg_e35_tt6\u0026_nc_cat=111\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzOTQ0MTMzNjQwOTg3ODQyNA%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTA4MC5zZHIucmVndWxhcl9waG90by5DMyJ9\u0026_nc_ohc=WP5NpxWba4IQ7kNvwHRurjB\u0026_nc_oc=Adryqob6b6pmB3JlJJDUB3_kZ-uLKUNOVxfSCWNNh6WSabePwpwZ3fxiGk1yKZlez9s\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-2.cdninstagram.com\u0026_nc_gid=mdvw6UKbYd_-U_U0J0qf5g\u0026_nc_ss=7b389\u0026_nc_ct=RQosPBUIFQIlBAAAAA\u0026oh=00_AQXG6F8Co_V5mmRqzqUKWXkmkq9WbKHs2eJSxglCDSHKWg\u0026oe=6B0F929A"
+                   ],
+        "keywords":  [
+                         "東京甜點",
+                         "日本美食",
+                         "東京自由行",
+                         "甜點推薦",
+                         "東京伴手禮"
+                     ],
+        "places":  [
+                       {
+                           "name":  "DOLCE TACUBO",
+                           "address":  "日本東京都",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=DOLCE%20TACUBO%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD"
+                       },
+                       {
+                           "name":  "noix de beurre",
+                           "address":  "日本東京都中央區銀座三越 B2F",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=noix%20de%20beurre%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8D%80%E9%8A%80%E5%BA%A7%E4%B8%89%E8%B6%8A%20B2F"
+                       },
+                       {
+                           "name":  "365日",
+                           "address":  "日本東京都澀谷區代代木公園附近",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=365%E6%97%A5%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%BE%80%E8%B0%B7%E5%8D%80%E4%BB%A3%E4%BB%A3%E6%9C%A8%E5%85%AC%E5%9C%92%E9%99%84%E8%BF%91"
+                       },
+                       {
+                           "name":  "Torunaju",
+                           "address":  "日本東京都",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Torunaju%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD"
+                       },
+                       {
+                           "name":  "治一郎",
+                           "address":  "日本東京都澀谷區（澀谷Sky旁）",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E6%B2%BB%E4%B8%80%E9%83%8E%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%BE%80%E8%B0%B7%E5%8D%80%EF%BC%88%E6%BE%80%E8%B0%B7Sky%E6%97%81%EF%BC%89"
+                       },
+                       {
+                           "name":  "淺草絲綢布丁",
+                           "address":  "日本東京都台東區淺草寺附近",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E6%B7%BA%E8%8D%89%E7%B5%B2%E7%B6%A2%E5%B8%83%E4%B8%81%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8F%B0%E6%9D%B1%E5%8D%80%E6%B7%BA%E8%8D%89%E5%AF%BA%E9%99%84%E8%BF%91"
+                       },
+                       {
+                           "name":  "Échiré",
+                           "address":  "日本東京都",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%C3%89chir%C3%A9%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD"
+                       },
+                       {
+                           "name":  "Pâtisserie \u0026 Café DEL\u0027IMMO",
+                           "address":  "日本東京都",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=P%C3%A2tisserie%20%26%20Caf%C3%A9%20DEL\u0027IMMO%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD"
+                       },
+                       {
+                           "name":  "Brulee Merize",
+                           "address":  "日本東京都千代田區東京站",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Brulee%20Merize%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%8D%83%E4%BB%A3%E7%94%B0%E5%8D%80%E6%9D%B1%E4%BA%AC%E7%AB%99"
+                       },
+                       {
+                           "name":  "Freme La Terre Biei",
+                           "address":  "日本東京都新宿區伊勢丹",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Freme%20La%20Terre%20Biei%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%96%B0%E5%AE%BF%E5%8D%80%E4%BC%8A%E5%8B%A2%E4%B8%B9"
+                       },
+                       {
+                           "name":  "Nanaya",
+                           "address":  "日本東京都港區青山",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Nanaya%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8D%80%E9%9D%92%E5%B1%B1"
+                       },
+                       {
+                           "name":  "Lobby Bar虎之門",
+                           "address":  "日本東京都港區虎之門",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Lobby%20Bar%E8%99%8E%E4%B9%8B%E9%96%80%20%E6%97%A5%E6%9C%AC%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8D%80%E8%99%8E%E4%B9%8B%E9%96%80"
+                       }
+                   ],
+        "note":  ""
+    },
+    {
+        "id":  39,
+        "rowNumber":  40,
+        "time":  "11/28/2026",
+        "url":  "https://www.threads.com/@fattsai/post/DgOuqCPmIOv",
+        "source":  "Threads",
+        "author":  "@fattsai",
+        "title":  "六本木富喜製麵研究所沾麵推薦",
+        "summary":  "📋 完整重點整理 1. 店家特色：位於東京六本木站步行約2分鐘的「富喜製麺研究所 六本木店」，由熊本起家的製麵所直營，主打以「麵條」本身為主角的沾麵，看板餐點為「鰹昆布水 喉越し生麵」，並提供多種沾汁選擇。 2. 四階段推薦吃法：① 先直接單吃麵條，感受小麥香氣與滑順Q彈口感；② 加入「藻鹽」引出麵條鮮味；③ 再沾入沾汁享用；④ 最後加入「酢橘（すだち）」增添清爽柑橘香氣，吃到後半段也不易膩口。 3. 圖片與影片資訊：圖片展示整齊摺疊於碗中昆布水內的亮澤生麵（碗緣印有「富喜」字樣），後方搭配沾汁碗，圖面標註「【東京】六本木駅 つるつる、もちもち 喉越し生麺」，強調麵條滑順有彈性。 4. 營業與消費資訊：預算參考 ¥1,000～¥1,999，電話 03-6447-1140；週一 11:00～15:00／18:00～24:00，週二至週六 11:00～15:00／18:00～翌6:00，週日 11:00～23:00。 5. 留言補充：貼文下方僅有原作者自述補充，提到網路評價常稱讚其喉越感與單吃就很夠味，並標記東京與六本木美食相關關鍵字，目前無其他網友留言。 💡 核心結論：這是一間主打麵條本體實力、吃法講究層次的東京六本木沾麵名店，從原味、藻鹽、沾汁到酢橘一次滿足四種風味，且週二至週六營業至清晨6點，無論正餐或深夜宵夜都非常值得收藏造訪。",
+        "conclusion":  "這是一間主打麵條本體實力、吃法講究層次的東京六本木沾麵名店，從原味、藻鹽、沾汁到酢橘一次滿足四種風味，且週二至週六營業至清晨6點，無論正餐或深夜宵夜都非常值得收藏造訪。",
+        "category":  "美食",
+        "city":  "東京",
+        "district":  "六本木",
+        "address":  "📍 富喜製麺研究所 六本木店：東京都港区六本木3-13-10",
+        "status":  "完成（含 1 張圖）",
+        "driveId":  "1vyGdFtFKiPAhhE9iKcO0zj2_OYvNIZp1",
+        "coverUrl":  "https://drive.google.com/thumbnail?id=1vyGdFtFKiPAhhE9iKcO0zj2_OYvNIZp1\u0026sz=w800",
+        "images":  [
+                       "https://drive.google.com/thumbnail?id=1vyGdFtFKiPAhhE9iKcO0zj2_OYvNIZp1\u0026sz=w800",
+                       "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/899398034_2296408361201720_442258598285838101_n.jpg?stp=dst-jpg_e15_tt6\u0026_nc_cat=104\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAyNjUzNjk3NzAzNjUyMTQwNTIyOTY0MDgzNTc4NjgzODc%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjc1Mi5zZHIudmlkZW9fdXNlcl91cGxvYWRlZF90aHVtYm5haWwuQzMifQ%3D%3D\u0026_nc_ohc=PLetzQBC5OwQ7kNvwERVUxT\u0026_nc_oc=AdrDskC7hzgN7OjAx5XxN_qqKEUxSlYrr4JzfuZ1Zom6jmIlsQ1uGtqrnrkB8e6dlzY\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-1.cdninstagram.com\u0026_nc_gid=g_7tW3nRjARJccFiFz_scw\u0026_nc_ss=7b389\u0026_nc_ct=RQosPBUIFQwlBAAAAA\u0026oh=00_AQX37PcE4Kn8bp9DZ0cmpSY8mZu5vbViMU7HhdoXuAVPLQ\u0026oe=6B100F4F"
+                   ],
+        "keywords":  [
+                         "東京美食",
+                         "六本木",
+                         "富喜製麺研究所",
+                         "東京沾麵",
+                         "深夜拉麵"
+                     ],
+        "places":  [
+                       {
+                           "name":  "富喜製麺研究所 六本木店",
+                           "address":  "東京都港区六本木3-13-10",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E5%AF%8C%E5%96%9C%E8%A3%BD%E9%BA%BA%E7%A0%94%E7%A9%B6%E6%89%80%20%E5%85%AD%E6%9C%AC%E6%9C%A8%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%85%AD%E6%9C%AC%E6%9C%A83-13-10"
+                       }
+                   ],
+        "note":  ""
+    },
+    {
+        "id":  40,
+        "rowNumber":  41,
+        "time":  "11/28/2026",
+        "url":  "https://www.instagram.com/reel/DgPRFi4uoBU",
+        "source":  "Instagram",
+        "author":  "@shushusnow",
+        "title":  "日本琵琶湖滑雪場考察短片",
+        "summary":  "📋 完整重點整理：1. 主文資訊：此為 @shushusnow 發布於 Instagram 的短影音（Reels），配樂使用細川貴志（Takashi Hosokawa）的〈Yume Yoibito〉，貼文累計 627 個讚，嵌入式頁面未顯示完整文字內文。2. 圖片內容：主影片封面（圖片 2）可見創作者站在疑似滑雪場建築物前的戶外草地，畫面頂部大字標註「琵琶湖滑雪場考察」，下方字幕顯示「我都會蛤~ 那是哪裡？」，表情略顯困惑逗趣；另於作者個人檔案預覽區（圖片 4、5）可見其近期其他滑雪與生活主題影片，包括「跟二世谷藤井風去高雄看藤井風」及「26-27 GSOU 全新豹紋系列雪衣」。3. 留言內容：因擷取來源為 Instagram 嵌入式頁面，未顯示前 5 則留言內容。💡 核心結論：本貼文為創作者 @shushusnow 前往日本琵琶湖滑雪場進行實地考察的搞笑短片紀錄，呈現當地雪季前或無雪時期的現場環境與考察氛圍。",
+        "conclusion":  "本貼文為創作者 @shushusnow 前往日本琵琶湖滑雪場進行實地考察的搞笑短片紀錄，呈現當地雪季前或無雪時期的現場環境與考察氛圍。",
+        "category":  "旅遊景點",
+        "city":  "滋賀",
+        "district":  "",
+        "address":  "📍 琵琶湖滑雪場",
+        "status":  "完成（含 3 張圖）",
+        "driveId":  "1nUUNh8th-wLiChyHbT9ut3K8QmBuWvEU",
+        "coverUrl":  "https://drive.google.com/thumbnail?id=1nUUNh8th-wLiChyHbT9ut3K8QmBuWvEU\u0026sz=w800",
+        "images":  [
+                       "https://drive.google.com/thumbnail?id=1nUUNh8th-wLiChyHbT9ut3K8QmBuWvEU\u0026sz=w800",
+                       "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/929519813_18136555342746422_2760957640845800055_n.jpg?stp=dst-jpg_e15_tt6\u0026_nc_cat=106\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzOTUyMjUzODYyMTY2NTM2NDE4MTM2NTU1MzM2NzQ2NDIy.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D\u0026_nc_ohc=-ob2mEa3kycQ7kNvwGBQ_PK\u0026_nc_oc=AdqcxNHuVgYumLAiikH0JMvl3txD7qVH4-YN8CaS4dy5pRlOORw2n68QN4eDYKKkEuU\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-2.cdninstagram.com\u0026_nc_gid=-Bi0J3NA6DIppfjxiFSGDQ\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQ4lBAAAAA\u0026oh=00_AQU5W5Yo8Y4T_wHf69QhScGLRoWRw3Wr3_3DEFJiM53chQ\u0026oe=6B10000B",
+                       "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/878655190_18134061835746422_6003052787155528298_n.jpg?stp=dst-jpg_e15_p240x240_tt6\u0026_nc_cat=109\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAyMDY0MjgzMzYzODI5ODQ3NjE4MTM0MDYxODMyNzQ2NDIy.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D\u0026_nc_ohc=fh_NC4WBrkwQ7kNvwG701td\u0026_nc_oc=AdrBlDSP0tEyMQzgbAH7Q6KS4M2hoo8Xx8ZElPDcJBzNEEyBJpe8Hj96SbsXqJJkIvA\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-1.cdninstagram.com\u0026_nc_gid=-Bi0J3NA6DIppfjxiFSGDQ\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQ4lBAAAAA\u0026oh=00_AQVEnX24hddFwvoC2VSFpr7vFjUFus-RJv_7jDMR8vQmiQ\u0026oe=6B10214E",
+                       "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/829973036_18130741333746422_4919823723585508398_n.jpg?stp=dst-jpg_e15_p240x240_tt6\u0026_nc_cat=110\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=Mzk5ODQxNTg5MjA4MDI4NjQxOTE4MTMwNzQxMzI3NzQ2NDIy.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D\u0026_nc_ohc=881MrRB8I3wQ7kNvwGqh4do\u0026_nc_oc=AdoEV7MRNaN8TE5jjpeK8cYcyn8MnRi1_wNinhFGOg277pD9MvAGswgacDP8EILeYTk\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-1.cdninstagram.com\u0026_nc_gid=-Bi0J3NA6DIppfjxiFSGDQ\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQ4lBAAAAA\u0026oh=00_AQVYhPsNcbuY7kdbIjaFeIjWGHYiBYrxNTZPtdQcxm2f8Q\u0026oe=6B101E29"
+                   ],
+        "keywords":  [
+                         "琵琶湖滑雪場",
+                         "日本滑雪",
+                         "滋賀旅遊",
+                         "滑雪場考察",
+                         "shushusnow"
+                     ],
+        "places":  [
+                       {
+                           "name":  "琵琶湖滑雪場",
+                           "address":  "琵琶湖滑雪場",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E7%90%B5%E7%90%B6%E6%B9%96%E6%BB%91%E9%9B%AA%E5%A0%B4"
+                       }
+                   ],
+        "note":  ""
+    },
+    {
+        "id":  42,
+        "rowNumber":  43,
+        "time":  "11/29/2026",
+        "url":  "https://www.instagram.com/reel/DCbxArOOHBG",
+        "source":  "Instagram",
+        "author":  "@tatsuya_tokyo_taipei",
+        "title":  "米其林必比登推薦台南弘肉燥飯舖",
+        "summary":  "📋 完整重點整理 1. 主文重點：發源於高雄、擁有50年傳承歷史且獲米其林必比登推薦的「VASO 弘肉燥飯舖」在台南開幕（店名為台南安平店，實際地址位於中西區永華路一段309號，電話06-2952390，營業時間11:30-14:30及17:00-20:30）。店名「VASO」源自肉燥的台語發音，貼文也介紹台灣南北用語差異（台北等北部稱滷肉飯，台南等南部稱肉燥飯）。 2. 影片與圖片內容：影片拍攝醒目的紅色店面招牌與門口的2023米其林必比登立牌，店內空間寬敞、裝潢新穎乾淨。餐點特寫展示招牌肉燥飯（35元）搭配必點半熟蛋（15元），肉燥油脂較豐富且帶微甜、十分入味，戳破半熟蛋黃拌飯口感絕佳；若想大口吃肉推薦「豬腿褲飯（85元）」，搭配酸菜極為下飯。此外亦呈現茄子、滷味、油豆腐等配菜，以及味噌豆腐海帶湯與蒸蛋肉湯，碗緣還印有米其林必比登推薦字樣。 3. 重點留言：原始擷取資料僅顯示共有221則留言，未提供具體留言文字內容。 💡 核心結論：來自高雄的50年米其林必比登老店進駐台南，兼具傳統甘甜肥嫩的肉燥飯風味與乾淨現代的用餐環境，搭配半熟蛋或豬腿褲飯與豐富湯品小菜，是到台南旅遊相當推薦的必吃小吃。",
+        "conclusion":  "來自高雄的50年米其林必比登老店進駐台南，兼具傳統甘甜肥嫩的肉燥飯風味與乾淨現代的用餐環境，搭配半熟蛋或豬腿褲飯與豐富湯品小菜，是到台南旅遊相當推薦的必吃小吃。",
+        "category":  "美食",
+        "city":  "台南",
+        "district":  "中西區",
+        "address":  "📍 VASO 弘肉燥飯舖 台南安平店：台南市中西區永華路一段309號",
+        "status":  "完成（含短影音＋3張圖）",
+        "driveId":  "1E4xV5ikHD2TkO0KheXOzJHiood38wXLf",
+        "coverUrl":  "https://drive.google.com/thumbnail?id=1E4xV5ikHD2TkO0KheXOzJHiood38wXLf\u0026sz=w800",
+        "images":  [
+                       "https://drive.google.com/thumbnail?id=1E4xV5ikHD2TkO0KheXOzJHiood38wXLf\u0026sz=w800",
+                       "https://scontent-sea5-1.cdninstagram.com/v/t51.75761-15/467345864_18024291278611326_4012299138908839573_n.jpg?stp=dst-jpg_e15_tt6\u0026_nc_cat=107\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=MzUwMjYwODY4NTg5OTIxNDkxOA%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMifQ%3D%3D\u0026_nc_ohc=2sPDO9BQqNoQ7kNvwERAUFK\u0026_nc_oc=AdpT0NcRYvoSagmofVRTaEPYEMcGZ21bvm7w3aFriBsKFik7hwCHezbNcECMq1-84Kw\u0026_nc_zt=23\u0026_nc_ht=scontent-sea5-1.cdninstagram.com\u0026_nc_gid=ngoZu-K2DZp7OnJ1EiMSAA\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQQlBAAAAA\u0026oh=00_AQXsN0BJDU4bOAENJakiajRkszCHz_kEg-uWkCz_XpakYg\u0026oe=6B117B39",
+                       "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/920695785_977604238412949_7814560139265961633_n.jpg?stp=dst-jpg_e15_p240x240_tt6\u0026_nc_cat=104\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzNjc0MTk0NzQ5Mzc4MzAyMTk3NzYwNDIzNTA3OTYxNg%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjEwODAuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzIn0%3D\u0026_nc_ohc=eLyDxUQT6Q0Q7kNvwHJ6gEX\u0026_nc_oc=AdpjGpIgfb-2yuZR-qOFMEtB_bip5ut8gEFKwk4B4h0wWTVAfCETZCNxI5wtrjiyDY8\u0026_nc_zt=23\u0026_nc_ht=scontent-sea5-1.cdninstagram.com\u0026_nc_gid=ngoZu-K2DZp7OnJ1EiMSAA\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQwlBAAAAA\u0026oh=00_AQUwzL6BAU548XdEsF35tJsneblOdsi8UEaY9gBENhu2-g\u0026oe=6B115526",
+                       "https://scontent-sea5-1.cdninstagram.com/v/t51.82787-15/912993350_1595878432311119_5089545409191802952_n.jpg?stp=dst-jpg_e15_p240x240_tt6\u0026_nc_cat=100\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzMzgzOTE4NzE0NDQ1MzcyNjE1OTU4Nzg0Mjg5Nzc3ODY%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjEwODAuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzIn0%3D\u0026_nc_ohc=uzeltndZdeEQ7kNvwEUOKre\u0026_nc_oc=AdomsOL_iAfqI52G8uH6W9geHqizHx-YJr2_6sr7IE0GPZLgkZJwEY6j9fVH-erg66c\u0026_nc_zt=23\u0026_nc_ht=scontent-sea5-1.cdninstagram.com\u0026_nc_gid=ngoZu-K2DZp7OnJ1EiMSAA\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQwlBAAAAA\u0026oh=00_AQXlvNQuqEEpWzyOLtZuvRH6L8bDpSYzAnoMNxlct7CnaA\u0026oe=6B117CAF"
+                   ],
+        "keywords":  [
+                         "台南美食",
+                         "肉燥飯",
+                         "米其林必比登",
+                         "VASO弘肉燥飯舖",
+                         "台南小吃"
+                     ],
+        "places":  [
+                       {
+                           "name":  "VASO 弘肉燥飯舖 台南安平店",
+                           "address":  "台南市中西區永華路一段309號",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=VASO%20%E5%BC%98%E8%82%89%E7%87%A5%E9%A3%AF%E8%88%96%20%E5%8F%B0%E5%8D%97%E5%AE%89%E5%B9%B3%E5%BA%97%20%E5%8F%B0%E5%8D%97%E5%B8%82%E4%B8%AD%E8%A5%BF%E5%8D%80%E6%B0%B8%E8%8F%AF%E8%B7%AF%E4%B8%80%E6%AE%B5309%E8%99%9F"
+                       }
+                   ],
+        "note":  ""
+    },
+    {
+        "id":  43,
+        "rowNumber":  44,
+        "time":  "11/29/2026",
+        "url":  "https://www.instagram.com/reel/C3AcWG7Swhm",
+        "source":  "Instagram",
+        "author":  "@eatha.foodie",
+        "title":  "晴光夜市超嫩入口即化腿庫飯",
+        "summary":  "📋 完整重點整理\n\n【主文摘要】\n- 店家：晴光豬腳飯（晴光夜市39攤）\n- 特色評語：腿庫皮軟嫩無比、入口即化；當天瘦肉部分略乾，作者推薦下次可直接點腿庫皮飯。\n- 營業時間：16:30-23:00（不定休）\n- 聯絡電話：0910-122-408\n- 交通方式：捷運中山國小站步行約3分鐘\n\n【圖片/影片簡介】\n- 影片展示大鍋中滾燙滷製、色澤金黃油亮的大塊腿庫，並標註「台北美食 入口即化腿庫飯老店」。\n\n【重點留言】\n- 原擷取資料未顯示前5則留言內容（顯示共有 423 則留言）。\n\n💡 核心結論：晴光夜市必吃小吃之一，主打滷至軟嫩極致的腿庫皮與肥肉，適合喜愛膠質口感的饕客。",
+        "conclusion":  "晴光夜市必吃小吃之一，主打滷至軟嫩極致的腿庫皮與肥肉，適合喜愛膠質口感的饕客。",
+        "category":  "美食",
+        "city":  "台北",
+        "district":  "中山區",
+        "address":  "📍 晴光豬腳飯：台北市中山區雙城街10巷1號",
+        "status":  "完成（含 3 張圖）",
+        "driveId":  "17PLTSAW4M460QqFgCbmg7iAuNikoZDSm",
+        "coverUrl":  "https://drive.google.com/thumbnail?id=17PLTSAW4M460QqFgCbmg7iAuNikoZDSm\u0026sz=w800",
+        "images":  [
+                       "https://drive.google.com/thumbnail?id=17PLTSAW4M460QqFgCbmg7iAuNikoZDSm\u0026sz=w800",
+                       "https://scontent-ord5-1.cdninstagram.com/v/t51.71878-15/503386898_1051754103136175_6069488508270955393_n.jpg?stp=dst-jpg_e15_tt6\u0026_nc_cat=101\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=MzI5Njc1OTU5MTgwMzIyNjIxNA%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fZGVmYXVsdF9jb3Zlcl9mcmFtZS5DMyJ9\u0026_nc_ohc=bqlfqIpLE-IQ7kNvwFbXBxj\u0026_nc_oc=AdrVz38nHBAIeJwj1nwueNX_2cFbhEnuW1m48Cv8nI7_ViKk0QSxVdABhkVvHhZ_1cI\u0026_nc_zt=23\u0026_nc_ht=scontent-ord5-1.cdninstagram.com\u0026_nc_gid=7hjWUZ8tEmfA3ZzRWAzYZA\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQQlBAAAAA\u0026oh=00_AQVGIAdLlYx6RH8r-QabecCt_boAfHrXilS8PCbZmaPXyQ\u0026oe=6B115D33",
+                       "https://scontent-ord5-1.cdninstagram.com/v/t51.82787-15/931553954_18652415329063604_2956607903589254051_n.jpg?stp=dst-jpg_e15_p240x240_tt6\u0026_nc_cat=104\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzOTU5OTY4MTg1NTU1OTU5ODE4NjUyNDE1MzIzMDYzNjA0.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D\u0026_nc_ohc=OJod8c4t90sQ7kNvwHZhVh0\u0026_nc_oc=AdrPh_dzuuvp-iw02NUq-q8saaX2g8r8fPMm_j8C3CDJaIyz2vaIHa9xNmmMjUrkBsw\u0026_nc_zt=23\u0026_nc_ht=scontent-ord5-1.cdninstagram.com\u0026_nc_gid=7hjWUZ8tEmfA3ZzRWAzYZA\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQ4lBAAAAA\u0026oh=00_AQXkS4rVJfx3J5exdu0sHNIc52Ha93kwuAvd_AluQoh7Tw\u0026oe=6B11877C",
+                       "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/930410471_18652159822063604_8508307484184032175_n.jpg?stp=dst-jpg_e15_p240x240_tt6\u0026_nc_cat=110\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzODkyMDk2Mzc4NTEyODM5MDE4NjUyMTU5ODE5MDYzNjA0.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D\u0026_nc_ohc=vqY6oewonIAQ7kNvwGEw_xu\u0026_nc_oc=Adr9CG2RKGpUpHkdoI-rPeE_RrfyBtvhBxg09cNUDKFAOQPkPPt0NEQSieogsTsGtnQ\u0026_nc_zt=23\u0026_nc_ht=scontent-ord5-2.cdninstagram.com\u0026_nc_gid=7hjWUZ8tEmfA3ZzRWAzYZA\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQ4lBAAAAA\u0026oh=00_AQUZM9OppLYjeZVIoEapwF3mlScQO0frLhzZwKiwKaoG8A\u0026oe=6B11570D"
+                   ],
+        "keywords":  [
+                         "台北美食",
+                         "晴光豬腳飯",
+                         "腿庫飯",
+                         "晴光市場",
+                         "中山區美食"
+                     ],
+        "places":  [
+                       {
+                           "name":  "晴光豬腳飯",
+                           "address":  "台北市中山區雙城街10巷1號",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E6%99%B4%E5%85%89%E8%B1%AC%E8%85%B3%E9%A3%AF%20%E5%8F%B0%E5%8C%97%E5%B8%82%E4%B8%AD%E5%B1%B1%E5%8D%80%E9%9B%99%E5%9F%8E%E8%A1%9710%E5%B7%B71%E8%99%9F"
+                       }
+                   ],
+        "note":  ""
+    },
+    {
+        "id":  44,
+        "rowNumber":  45,
+        "time":  "11/29/2026",
+        "url":  "https://www.instagram.com/reel/C6lLytOv7Mn",
+        "source":  "Instagram",
+        "author":  "@weieatainan",
+        "title":  "台南赤崁樓平價海南雞腿飯",
+        "summary":  "📋 完整重點整理：1. 主文重點：推薦台南赤崁樓附近平價好吃的「馬來峰巴生肉骨茶」，招牌海南雞腿飯一份 90 元（含雞肉、青菜、香腸），加蛋 10 元；雞腿大隻且有簡單去骨（仍含小骨頭），肉質油亮軟嫩，也可額外加點雞腿。店家地址為台南市中西區民族路二段250號，營業時間為 11:00-13:00 及 17:00-19:30（週日、週一公休），電話 0937-696-249。2. 圖片重點：主貼文封面照呈現兩盒外帶餐盒，內有淋上橘紅色醬料的油亮海南雞腿（作者註明影片版本為多加一隻雞腿），配菜包含煎荷包蛋、香腸切片與綠色蔬菜；其餘兩張小圖為作者帳號近期其他貼文縮圖（超商小物與韓國咖啡麵包），與本篇無直接關聯。3. 留言重點：顯示共有 106 則留言，但原始擷取資料未包含具體留言內容。💡 核心結論：馬來峰巴生肉骨茶以 90 元起的親民價格提供大份量且軟嫩的海南雞腿飯，加點雞腿更能滿足肉食控需求，是台南中西區赤崁樓周邊高 CP 值的午晚餐選擇。",
+        "conclusion":  "馬來峰巴生肉骨茶以 90 元起的親民價格提供大份量且軟嫩的海南雞腿飯，加點雞腿更能滿足肉食控需求，是台南中西區赤崁樓周邊高 CP 值的午晚餐選擇。",
+        "category":  "美食",
+        "city":  "台南",
+        "district":  "中西區",
+        "address":  "📍 馬來峰巴生肉骨茶：台南市中西區民族路二段250號",
+        "status":  "完成（含 3 張圖）",
+        "driveId":  "1z7VpKoatmrBa29n56ciY-6lYT1xy88d8",
+        "coverUrl":  "https://drive.google.com/thumbnail?id=1z7VpKoatmrBa29n56ciY-6lYT1xy88d8\u0026sz=w800",
+        "images":  [
+                       "https://drive.google.com/thumbnail?id=1z7VpKoatmrBa29n56ciY-6lYT1xy88d8\u0026sz=w800",
+                       "https://scontent-ord5-2.cdninstagram.com/v/t51.71878-15/503752520_1314302826783438_5576453976681853470_n.jpg?stp=dst-jpg_e15_tt6\u0026_nc_cat=108\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=MzM2MTE0NDU1OTk1MzIyODU4Mw%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjEwODAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMifQ%3D%3D\u0026_nc_ohc=GH4X6o2hDugQ7kNvwFU0FkF\u0026_nc_oc=AdqlvxSKw7Lbq8Wfs3iWxIKRpThkgNWpd9kTJh3DpUxLMX5zf8eaIHhgcpAhLskLkPE\u0026_nc_zt=23\u0026_nc_ht=scontent-ord5-2.cdninstagram.com\u0026_nc_gid=KfFAB4lewEgWBZIqQOh50A\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQQlBAAAAA\u0026oh=00_AQXNuZ1DDqcb3tq66w9-Ff1za9B1At6kYzV0q9ne3KxMZQ\u0026oe=6B118C54",
+                       "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/930621997_18659528326037064_2536008009364616174_n.jpg?stp=dst-jpg_e15_p240x240_tt6\u0026_nc_cat=102\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzOTY3NDcxNzQ1OTY2MzIwODE4NjU5NTI4MzIwMDM3MDY0.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D\u0026_nc_ohc=TKbyWkW790QQ7kNvwEcLMpm\u0026_nc_oc=AdpSL8las0ntVIRQmVsqrELbTrhTQUZFlTK4e2hFlh5kbP86bSqZyjuvmyVc3j25Pmo\u0026_nc_zt=23\u0026_nc_ht=scontent-ord5-2.cdninstagram.com\u0026_nc_gid=KfFAB4lewEgWBZIqQOh50A\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQ4lBAAAAA\u0026oh=00_AQXRuGJKV3Gm9ubsDpLUEj3QxMPyOPYeW2qJL5_PZcGVnA\u0026oe=6B115A41",
+                       "https://scontent-ord5-2.cdninstagram.com/v/t51.82787-15/927343352_18658727230058126_8319444207113581342_n.jpg?stp=dst-jpg_e15_p240x240_tt6\u0026_nc_cat=102\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDAzODkzMDQ3NDAwODkwMjEzMTE4NjU4NzI3MjI3MDU4MTI2.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRzLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMifQ%3D%3D\u0026_nc_ohc=3DZipKoWBZ0Q7kNvwG7hWr7\u0026_nc_oc=Adq5P5w6AqNxVZBOYWl9OEz4xxshUPU-6AgOXMdNW1LadcJZD4ws8KI4o9TlAqfPeL0\u0026_nc_zt=23\u0026_nc_ht=scontent-ord5-2.cdninstagram.com\u0026_nc_gid=KfFAB4lewEgWBZIqQOh50A\u0026_nc_ss=7b789\u0026_nc_ct=RQosPBUIFQ4lBAAAAA\u0026oh=00_AQWluk3y-i1GREOPfG51FfV6rfmgOvMVNFAebYABQ21ECA\u0026oe=6B118650"
+                   ],
+        "keywords":  [
+                         "馬來峰巴生肉骨茶",
+                         "海南雞腿飯",
+                         "台南美食",
+                         "中西區美食",
+                         "赤崁樓美食"
+                     ],
+        "places":  [
+                       {
+                           "name":  "馬來峰巴生肉骨茶",
+                           "address":  "台南市中西區民族路二段250號",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E9%A6%AC%E4%BE%86%E5%B3%B0%E5%B7%B4%E7%94%9F%E8%82%89%E9%AA%A8%E8%8C%B6%20%E5%8F%B0%E5%8D%97%E5%B8%82%E4%B8%AD%E8%A5%BF%E5%8D%80%E6%B0%91%E6%97%8F%E8%B7%AF%E4%BA%8C%E6%AE%B5250%E8%99%9F"
+                       }
+                   ],
+        "note":  ""
+    },
+    {
+        "id":  46,
+        "rowNumber":  47,
+        "time":  "11/29/2026",
+        "url":  "https://www.instagram.com/reel/DPTaTlnlCkk",
+        "source":  "Instagram",
+        "author":  "@mydaily_food33",
+        "title":  "台南美食一日遊七間小吃推薦",
+        "summary":  "📋 完整重點整理：\n- 主文：分享什麼都不帶即可出發的台南美食之旅，精選介紹 7 間小吃與飲品景點（西羅殿牛肉湯、揣茶、林家魚皮、bibi pancake、Barista Ray Coffee、武聖夜市、花園夜市）。\n- 圖片/影片：展示各家美味小吃畫面，包含牛肉湯、虱目魚皮湯、手撕包/鬆餅甜點、芭樂咖啡等熱門美食。\n- 重點留言：未提供留言內文資料。\n💡 核心結論：輕鬆規劃台南一日遊，一次打卡傳統牛肉湯、魚皮湯、特色咖啡甜點與熱門夜市。",
+        "conclusion":  "輕鬆規劃台南一日遊，一次打卡傳統牛肉湯、魚皮湯、特色咖啡甜點與熱門夜市。",
+        "category":  "美食",
+        "city":  "台南",
+        "district":  "中西區",
+        "address":  "📍 西羅殿牛肉湯：台南市北區公園南路98號\n📍 揣茶：台南市北區長北街66號\n📍 林家魚皮：台南市中西區保安路110號\n📍 bibi pancake：台南市中西區開山路122巷36弄19號\n📍 Barista Ray Coffee：台南市中西區友愛街22號\n📍 武聖夜市：台南市中西區武聖路69巷42號\n📍 花園夜市：台南市北區海安路三段533號",
+        "status":  "完成（含 1 張圖）",
+        "driveId":  "149RaQqtno-dVA-1gnOxUwG4uRS93ga0Y",
+        "coverUrl":  "https://drive.google.com/thumbnail?id=149RaQqtno-dVA-1gnOxUwG4uRS93ga0Y\u0026sz=w800",
+        "images":  [
+                       "https://drive.google.com/thumbnail?id=149RaQqtno-dVA-1gnOxUwG4uRS93ga0Y\u0026sz=w800",
+                       "https://scontent-ord5-1.cdninstagram.com/v/t51.71878-15/559274355_1066355975387077_4020577632608947710_n.jpg?stp=cmp1_dst-jpg_e35_s640x640_tt6\u0026_nc_cat=108\u0026_nc_map=urlgen_bucketless\u0026ccb=7-5\u0026_nc_sid=18de74\u0026efg=eyJlZmdfdGFnIjoiQ0xJUFMuYmVzdF9pbWFnZV91cmxnZW4uQzMifQ%3D%3D\u0026_nc_ohc=d06QamtbskIQ7kNvwFdiDQ7\u0026_nc_oc=Ado6rPmwWqavqL2b4qMeC08poge49tANMatdBnjavURpV4ZvOzwcsJ525vkJ8BgTkP4\u0026_nc_zt=23\u0026_nc_ht=scontent-ord5-1.cdninstagram.com\u0026_nc_gid=9nic-Z2hnN4828ReYWRR9w\u0026_nc_ss=7c70f\u0026_nc_ct=RQosPBUKFQQAAAA\u0026oh=00_AQUGdm7hSy2bpER4KFcSn4x1wWpNQuiJc77eofrEEJrW9w\u0026oe=6B1177EA"
+                   ],
+        "keywords":  [
+                         "台南美食",
+                         "台南小吃",
+                         "台南一日遊",
+                         "台南甜點"
+                     ],
+        "places":  [
+                       {
+                           "name":  "西羅殿牛肉湯",
+                           "address":  "台南市北區公園南路98號",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E8%A5%BF%E7%BE%85%E6%AE%BF%E7%89%9B%E8%82%89%E6%B9%AF%20%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8C%97%E5%8D%80%E5%85%AC%E5%9C%92%E5%8D%97%E8%B7%AF98%E8%99%9F"
+                       },
+                       {
+                           "name":  "揣茶",
+                           "address":  "台南市北區長北街66號",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E6%8F%A3%E8%8C%B6%20%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8C%97%E5%8D%80%E9%95%B7%E5%8C%97%E8%A1%9766%E8%99%9F"
+                       },
+                       {
+                           "name":  "林家魚皮",
+                           "address":  "台南市中西區保安路110號",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E6%9E%97%E5%AE%B6%E9%AD%9A%E7%9A%AE%20%E5%8F%B0%E5%8D%97%E5%B8%82%E4%B8%AD%E8%A5%BF%E5%8D%80%E4%BF%9D%E5%AE%89%E8%B7%AF110%E8%99%9F"
+                       },
+                       {
+                           "name":  "bibi pancake",
+                           "address":  "台南市中西區開山路122巷36弄19號",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=bibi%20pancake%20%E5%8F%B0%E5%8D%97%E5%B8%82%E4%B8%AD%E8%A5%BF%E5%8D%80%E9%96%8B%E5%B1%B1%E8%B7%AF122%E5%B7%B736%E5%BC%8419%E8%99%9F"
+                       },
+                       {
+                           "name":  "Barista Ray Coffee",
+                           "address":  "台南市中西區友愛街22號",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=Barista%20Ray%20Coffee%20%E5%8F%B0%E5%8D%97%E5%B8%82%E4%B8%AD%E8%A5%BF%E5%8D%80%E5%8F%8B%E6%84%9B%E8%A1%9722%E8%99%9F"
+                       },
+                       {
+                           "name":  "武聖夜市",
+                           "address":  "台南市中西區武聖路69巷42號",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E6%AD%A6%E8%81%96%E5%A4%9C%E5%B8%82%20%E5%8F%B0%E5%8D%97%E5%B8%82%E4%B8%AD%E8%A5%BF%E5%8D%80%E6%AD%A6%E8%81%96%E8%B7%AF69%E5%B7%B742%E8%99%9F"
+                       },
+                       {
+                           "name":  "花園夜市",
+                           "address":  "台南市北區海安路三段533號",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=%E8%8A%B1%E5%9C%92%E5%A4%9C%E5%B8%82%20%E5%8F%B0%E5%8D%97%E5%B8%82%E5%8C%97%E5%8D%80%E6%B5%B7%E5%AE%89%E8%B7%AF%E4%B8%89%E6%AE%B5533%E8%99%9F"
+                       }
+                   ],
+        "note":  ""
+    },
+    {
+        "id":  47,
+        "rowNumber":  48,
+        "time":  "11/29/2026",
+        "url":  "https://www.threads.com/@gabey0216/post/DgUVgKRkvLK",
+        "source":  "Threads",
+        "author":  "@gabey0216",
+        "title":  "台南hitoiki藝術葡萄布丁",
+        "summary":  "📋 完整重點整理 1. 店家與環境：位於台南的「hitoiki ひといき」（Google 評論 4.7 顆星），作者於下午三點造訪極具代表性的圓窗座位，窗外有綠意植栽，搭配深色圓木桌與幾何玻璃吊燈，光影氛圍極佳。 2. 葡萄焦糖布丁細節：布丁本體柔軟豐腴、質地如凝乳般可用舌頭推開，表面帶有香草籽與深色湖泊般的苦甜焦糖液；盤中搭配極致講究的各色葡萄切法（雕花造型、薄片、花瓣型、四分之一切）並點綴金箔與粉末，呈現豐富香氣、酸感與如彈珠汽水般的甜味。 3. 配料特色：一旁的粉紫色球狀配料原以為是冰淇淋，實為混合黑醋栗的乳酪，增添風味層次。 4. 飲品與影音內容：照片與短影音皆顯示桌上另有一杯附木質杯墊的奶類咖啡飲品；短影音記錄了餐點在光線下的質感與咖啡廳現場環境音，無額外語音旁白或字幕。 5. 重點留言：網友 ireina04_11 詢問店名，原作者 gabey0216 回覆店名為 hitoiki ひといき 並提供 Google Maps 連結。 💡 核心結論：台南甜點咖啡廳 hitoiki 以對葡萄切工與布丁質地的偏執講究聞名，將焦糖布丁與黑醋栗乳酪打造成宛如藝術品的甜點，搭配採光絕佳的圓窗座位，是極具儀式感的台南必訪甜點店。",
+        "conclusion":  "台南甜點咖啡廳 hitoiki 以對葡萄切工與布丁質地的偏執講究聞名，將焦糖布丁與黑醋栗乳酪打造成宛如藝術品的甜點，搭配採光絕佳的圓窗座位，是極具儀式感的台南必訪甜點店。",
+        "category":  "美食",
+        "city":  "台南",
+        "district":  "",
+        "address":  "📍 hitoiki ひといき",
+        "status":  "完成（含短影音＋4張圖）",
+        "driveId":  "19VjWdTvIBG5Z_3U1L4SWi54l_bt-TErv",
+        "coverUrl":  "https://drive.google.com/thumbnail?id=19VjWdTvIBG5Z_3U1L4SWi54l_bt-TErv\u0026sz=w800",
+        "images":  [
+                       "https://drive.google.com/thumbnail?id=19VjWdTvIBG5Z_3U1L4SWi54l_bt-TErv\u0026sz=w800",
+                       "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/935516940_17996863062113074_7456701614446264470_n.jpg?stp=dst-jpg_e35_tt6\u0026_nc_cat=102\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDA0MDk0OTIyNTgwOTgxMDUwNA%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTIxNS5zZHIucmVndWxhcl9waG90by5DMyJ9\u0026_nc_ohc=j5RZYXB0LVAQ7kNvwF0vIOi\u0026_nc_oc=AdovB2DoWsSf3kKvfIqdH3Odn23qOqUkrLA3aUYymErY_yj0zrpDzyP0292xFq2hGO8\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-2.cdninstagram.com\u0026_nc_gid=fwczDfTYCY6k_g6GtHSD7w\u0026_nc_ss=7b389\u0026_nc_ct=RQosPBUIFQIlBAAAAA\u0026oh=00_AQUe8zWH6sJwrc33d8H00qgJsWNCE4LWAnj0x6HJbqssqg\u0026oe=6B11CA15",
+                       "https://scontent-atl3-2.cdninstagram.com/v/t51.82787-15/935955162_17996863044113074_7124218535094267352_n.jpg?stp=dst-jpg_e35_tt6\u0026_nc_cat=105\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDA0MDk0OTIyNjM2MzY3Njc3Nw%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTIxNS5zZHIucmVndWxhcl9waG90by5DMyJ9\u0026_nc_ohc=0knB8BsR1JIQ7kNvwHlUq_f\u0026_nc_oc=Adp3oTFBxrettHOqwBsJPXBhrt9B9T_CMb2G1Trm5I-jr1kH2S1QJIl-5atJLuFvh5E\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-2.cdninstagram.com\u0026_nc_gid=fwczDfTYCY6k_g6GtHSD7w\u0026_nc_ss=7b389\u0026_nc_ct=RQosPBUIFQIlBAAAAA\u0026oh=00_AQVn5URVdoWRX_JIXe4CEE7aOec7WV2j6NyarytbLxkpDA\u0026oe=6B11D195",
+                       "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/935723394_17996863020113074_2931544773771496384_n.jpg?stp=dst-jpg_e35_tt6\u0026_nc_cat=106\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDA0MDk0OTIyNzE2ODcyOTQxNg%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTIxNS5zZHIucmVndWxhcl9waG90by5DMyJ9\u0026_nc_ohc=AtA3ndBQW9wQ7kNvwF4uesc\u0026_nc_oc=AdpM-Crd_yXVPFSc9rrUagR2cEwHIDamyW3IKmSda0glgxflbZoaVav0SQAA6eEA8ys\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-1.cdninstagram.com\u0026_nc_gid=fwczDfTYCY6k_g6GtHSD7w\u0026_nc_ss=7b389\u0026_nc_ct=RQosPBUIFQIlBAAAAA\u0026oh=00_AQXtx-KMHBvflaAIPnxU0eROjP5fgDkEdBs-M8JC_q40PQ\u0026oe=6B11C41B",
+                       "https://scontent-atl3-1.cdninstagram.com/v/t51.82787-15/937907310_17996863041113074_7255179843092312092_n.jpg?stp=dst-jpg_e35_tt6\u0026_nc_cat=107\u0026_nc_map=urlgen_bucketless\u0026ig_cache_key=NDA0MDk0OTIyNzM1MzQ3NTI1OQ%3D%3D.3-ccb7-5\u0026ccb=7-5\u0026_nc_sid=58cdad\u0026efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTIxNS5zZHIucmVndWxhcl9waG90by5DMyJ9\u0026_nc_ohc=NMpmZSveWqIQ7kNvwH6nMLh\u0026_nc_oc=AdrXtujCRuvXPQ704LJe_4zOSQ0Cm4V4LvpK-14AXrWzCzrfdkazr82PlEoM0rFZ9_E\u0026_nc_zt=23\u0026_nc_ht=scontent-atl3-1.cdninstagram.com\u0026_nc_gid=fwczDfTYCY6k_g6GtHSD7w\u0026_nc_ss=7b389\u0026_nc_ct=RQosPBUIFQIlBAAAAA\u0026oh=00_AQWjKUttlth08xwl_Z9ib5Yx0SLvBBy_XVNzUodVxTa78g\u0026oe=6B11D4D1"
+                   ],
+        "keywords":  [
+                         "台南甜點",
+                         "台南咖啡廳",
+                         "hitoiki",
+                         "焦糖布丁",
+                         "圓窗座位"
+                     ],
+        "places":  [
+                       {
+                           "name":  "hitoiki ひといき",
+                           "address":  "hitoiki ひといき",
+                           "mapsUrl":  "https://www.google.com/maps/search/?api=1\u0026query=hitoiki%20%E3%81%B2%E3%81%A8%E3%81%84%E3%81%8D"
+                       }
+                   ],
+        "note":  ""
     }
 ];
