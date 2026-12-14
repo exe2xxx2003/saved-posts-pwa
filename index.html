@@ -83,10 +83,14 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 py-5">
+  <main class="max-w-7xl mx-auto px-4 py-5 space-y-4">
+    <!-- Invalid / Unreadable Posts Banner -->
+    <div id="invalidAlertBanner" class="hidden"></div>
+
     <!-- Cards & Compact Container -->
-    <div id="feedSection">
+    <div id="feedSection" class="space-y-5">
       <div id="postsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="loadMoreWrap" class="hidden py-4 text-center"></div>
     </div>
 
     <!-- Map Container -->
@@ -203,17 +207,24 @@
   <script src="./data.js"></script>
   <script>
     const SHEET_ID = '1nMaoM5NW3zppcaALRp9Rj77VvI6hDIdrD7nse7Gh9I0';
-    const STORAGE_POSTS_KEY = 'postvault_posts_v4';
+    const STORAGE_POSTS_KEY = 'postvault_posts_v5';
+    const LEGACY_POSTS_KEY = 'postvault_posts_v4';
     const STORAGE_DELETED_KEY = 'postvault_deleted_urls_v1';
     const STORAGE_CONFIG_KEY = 'postvault_config_v1';
+    const PAGE_SIZE = 36;
 
     const CAT_STYLE = {
       '美食': { icon: '🍵', badge: 'bg-amber-50 text-amber-800 border-amber-200', grad: 'from-amber-500 to-orange-600' },
       '旅遊景點': { icon: '⛩️', badge: 'bg-rose-50 text-rose-800 border-rose-200', grad: 'from-rose-500 to-pink-600' },
+      '食譜': { icon: '🍳', badge: 'bg-orange-50 text-orange-800 border-orange-200', grad: 'from-orange-500 to-red-500' },
       '登山戶外': { icon: '⛰️', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200', grad: 'from-emerald-600 to-teal-700' },
+      '健身運動': { icon: '💪', badge: 'bg-teal-50 text-teal-800 border-teal-200', grad: 'from-teal-500 to-cyan-600' },
       '3C科技': { icon: '💻', badge: 'bg-sky-50 text-sky-800 border-sky-200', grad: 'from-sky-600 to-indigo-700' },
       'App工具': { icon: '🤖', badge: 'bg-violet-50 text-violet-800 border-violet-200', grad: 'from-violet-600 to-purple-700' },
       '購物好物': { icon: '🛍️', badge: 'bg-fuchsia-50 text-fuchsia-800 border-fuchsia-200', grad: 'from-fuchsia-500 to-rose-600' },
+      '遊戲電玩': { icon: '🎮', badge: 'bg-indigo-50 text-indigo-800 border-indigo-200', grad: 'from-indigo-600 to-violet-700' },
+      '生活知識': { icon: '💡', badge: 'bg-lime-50 text-lime-800 border-lime-200', grad: 'from-lime-600 to-emerald-600' },
+      '其他': { icon: '📦', badge: 'bg-slate-100 text-slate-700 border-slate-200', grad: 'from-slate-500 to-slate-700' },
       '未分類': { icon: '📌', badge: 'bg-slate-100 text-slate-700 border-slate-200', grad: 'from-slate-500 to-slate-700' }
     };
 
@@ -221,22 +232,104 @@
     const CITY_COORDS = {
       '東京': [35.6895, 139.6917],
       '京都': [35.0116, 135.7681],
+      '大阪': [34.6937, 135.5023],
       '奈良': [34.6851, 135.8048],
-      '富士山': [35.4912, 138.7676],
-      '長野': [36.6485, 138.1942],
-      '鳥取': [35.5011, 134.2351],
-      '宮城': [38.6905, 141.3127],
-      '富山': [36.5781, 137.5960],
+      '神戶': [34.6901, 135.1955],
+      '兵庫': [34.6913, 135.1830],
+      '和歌山': [34.2260, 135.1675],
       '滋賀': [35.2115, 135.9673],
-      '飛驒高山': [36.3267, 137.2981],
-      '多洛米蒂': [46.4336, 11.6166],
+      '三重': [34.7303, 136.5086],
+      '福岡': [33.5902, 130.4017],
+      '熊本': [32.8032, 130.7079],
+      '大分': [33.2382, 131.6126],
+      '長崎': [32.7503, 129.8777],
+      '鹿兒島': [31.5966, 130.5571],
+      '宮崎': [31.9077, 131.4202],
+      '佐賀': [33.2635, 130.3009],
+      '北海道': [43.0618, 141.3545],
+      '札幌': [43.0618, 141.3545],
       '沖繩': [26.2124, 127.6809],
+      '名古屋': [35.1815, 136.9066],
+      '愛知': [35.1802, 136.9066],
+      '岐阜': [35.4233, 136.7607],
+      '飛驒高山': [36.1461, 137.2522],
+      '靜岡': [34.9756, 138.3828],
+      '富士山': [35.4912, 138.7676],
+      '山梨': [35.6642, 138.5684],
+      '長野': [36.6485, 138.1942],
+      '新潟': [37.9162, 139.0364],
+      '富山': [36.6953, 137.2113],
+      '石川': [36.5613, 136.6562],
+      '金澤': [36.5613, 136.6562],
+      '福井': [36.0641, 136.2195],
+      '神奈川': [35.4437, 139.6380],
+      '橫濱': [35.4437, 139.6380],
+      '鎌倉': [35.3192, 139.5467],
+      '箱根': [35.2324, 139.1069],
+      '千葉': [35.6074, 140.1065],
+      '埼玉': [35.8617, 139.6455],
+      '栃木': [36.5551, 139.8828],
+      '日光': [36.7199, 139.6982],
+      '群馬': [36.3907, 139.0604],
+      '宮城': [38.2682, 140.8694],
+      '仙台': [38.2682, 140.8694],
+      '山形': [38.2554, 140.3396],
+      '福島': [37.7608, 140.4747],
+      '岩手': [39.7036, 141.1527],
+      '秋田': [39.7200, 140.1026],
+      '青森': [40.8222, 140.7474],
+      '廣島': [34.3853, 132.4553],
+      '岡山': [34.6551, 133.9195],
+      '山口': [34.1785, 131.4737],
+      '鳥取': [35.5011, 134.2351],
+      '島根': [35.4723, 133.0505],
+      '香川': [34.3428, 134.0466],
+      '高松': [34.3428, 134.0466],
+      '愛媛': [33.8392, 132.7656],
+      '德島': [34.0703, 134.5548],
+      '高知': [33.5588, 133.5312],
       '台北': [25.0585, 121.5608],
       '新北': [25.0169, 121.4628],
-      '宜蘭': [24.8235, 121.7712],
+      '基隆': [25.1276, 121.7392],
+      '桃園': [24.9936, 121.3010],
+      '新竹': [24.8138, 120.9675],
+      '苗栗': [24.5602, 120.8214],
+      '台中': [24.1477, 120.6736],
+      '彰化': [24.0518, 120.5161],
+      '南投': [23.9610, 120.9719],
+      '雲林': [23.7092, 120.4313],
       '嘉義': [23.4801, 120.4491],
-      '台南': [22.9997, 120.2270]
+      '台南': [22.9997, 120.2270],
+      '高雄': [22.6273, 120.3014],
+      '屏東': [22.5519, 120.5487],
+      '宜蘭': [24.7570, 121.7530],
+      '花蓮': [23.9872, 121.6016],
+      '台東': [22.7583, 121.1444],
+      '澎湖': [23.5711, 119.5793],
+      '首爾': [37.5665, 126.9780],
+      '釜山': [35.1796, 129.0756],
+      '曼谷': [13.7563, 100.5018],
+      '峇里島': [-8.4095, 115.1889],
+      '香港': [22.3193, 114.1694],
+      '多洛米蒂': [46.4336, 11.6166]
     };
+
+    // 精準偵測試算表 E 欄（重點整理）或 F 欄（貼文主旨）中的失效／無法讀取／私密帳號異常列（排除「零失敗」等正常料理標題）
+    function isInvalidPost(p) {
+      if (!p) return false;
+      const title = String(p.title || '').trim();
+      const summary = String(p.summary || '').trim();
+      const cat = String(p.category || '').trim();
+      const st = String(p.status || '').trim();
+
+      if (/^(失敗|錯誤)$/.test(cat) || /(失敗|錯誤)/.test(st)) return true;
+      if (/^(無法讀取內容|連續重試\s*\d+\s*輪|AI\s*摘要生成失敗|背景處理錯誤|無法識別有效網址)/.test(summary)) return true;
+      if (/零失敗|不失敗/.test(title)) return false;
+      return /(失效|無效|無法讀取|無法瀏覽|無法取得|無法查看|已遭移除|已被移除|已移除|遭移除|已被刪除|已刪除|遭刪除|連結損壞|需驗證|私密帳號|分析失敗|系統錯誤)/.test(title);
+    }
+
+    const verifiedIds = new Set();
+    let loadMoreObserver = null;
 
     let config = JSON.parse(localStorage.getItem(STORAGE_CONFIG_KEY) || '{}');
     let posts = loadInitialPosts();
@@ -245,6 +338,8 @@
       category: 'ALL',
       city: 'ALL',
       query: '',
+      visibleCount: PAGE_SIZE,
+      fastDelete: false,
       activePostId: null,
       isEditing: false
     };
@@ -257,17 +352,33 @@
 
     function loadInitialPosts() {
       const deletedSet = new Set(getDeletedUrls());
+      const seedAll = (window.INITIAL_POSTS || []).filter(p => !deletedSet.has(p.url));
+
+      // Preserve any local notes saved in older v4 cache
+      const legacyNotes = {};
+      try {
+        const oldRaw = localStorage.getItem(LEGACY_POSTS_KEY);
+        if (oldRaw) {
+          JSON.parse(oldRaw).forEach(op => {
+            if (op && op.url && op.note) legacyNotes[op.url] = op.note;
+          });
+        }
+      } catch {}
+
       const cached = localStorage.getItem(STORAGE_POSTS_KEY);
       if (cached) {
         try {
           const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) {
+          if (Array.isArray(parsed) && parsed.length >= seedAll.length) {
             return parsed.filter(p => !deletedSet.has(p.url));
           }
         } catch {}
       }
-      const seed = (window.INITIAL_POSTS || []).filter(p => p.category !== '失敗' && p.title !== '無法讀取' && !deletedSet.has(p.url));
-      return seed.map(p => ({ ...p, district: p.district || '', note: p.note || '' }));
+      return seedAll.map(p => ({
+        ...p,
+        district: p.district || '',
+        note: p.note || legacyNotes[p.url] || ''
+      }));
     }
 
     function formatLocBadge(p) {
@@ -278,8 +389,12 @@
     async function deletePostById(id) {
       const p = posts.find(x => x.id === id);
       if (!p) return;
-      const ok = confirm(`確定要刪除「${p.title}」這張卡片嗎？` + (config.gasUrl ? '\n（將同步從 Google Sheets 試算表中刪除該列）' : ''));
-      if (!ok) return;
+      const skipConfirm = state.fastDelete && (state.category === '__INVALID__' || isInvalidPost(p));
+      if (!skipConfirm) {
+        const rowHint = p.rowNumber ? `（試算表第 ${p.rowNumber} 列）` : '';
+        const ok = confirm(`確定要刪除「${p.title}」${rowHint}嗎？` + (config.gasUrl ? '\n（將同步從 Google Sheets 試算表中刪除該列）' : ''));
+        if (!ok) return;
+      }
 
       posts = posts.filter(x => x.id !== id);
       if (p.url) {
@@ -314,7 +429,11 @@
     }
 
     function savePostsCache() {
-      localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(posts));
+      try {
+        localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(posts));
+      } catch (err) {
+        console.warn('本機快取空間已滿，略過寫入快取:', err);
+      }
     }
 
     function esc(s) {
@@ -327,14 +446,23 @@
 
     function getDisplayPosts() {
       const q = state.query.trim().toLowerCase();
+      const showingInvalid = state.category === '__INVALID__';
+
       return [...posts]
         .sort((a, b) => (b.id || 0) - (a.id || 0))
         .filter(p => {
-          if (state.category !== 'ALL' && p.category !== state.category) return false;
+          const inv = isInvalidPost(p);
+          if (showingInvalid) {
+            if (!inv) return false;
+          } else {
+            if (inv) return false;
+            if (state.category !== 'ALL' && (p.category || '未分類') !== state.category) return false;
+          }
           if (state.city !== 'ALL' && p.city !== state.city) return false;
           if (!q) return true;
+          const rowLabel = p.rowNumber ? `第${p.rowNumber}列 row${p.rowNumber}` : '';
           const hay = [
-            p.title, p.conclusion, p.summary, p.category, p.city, p.district, p.address, p.author, p.source, p.note,
+            p.title, p.conclusion, p.summary, p.category, p.city, p.district, p.address, p.author, p.source, p.note, p.url, rowLabel,
             ...(p.keywords || []),
             ...(p.places || []).map(pl => `${pl.name || ''} ${pl.address || ''}`)
           ].join(' ').toLowerCase();
@@ -343,31 +471,57 @@
     }
 
     function updateFiltersUI() {
+      const validPosts = [];
+      const invalidPosts = [];
+      posts.forEach(p => {
+        if (isInvalidPost(p)) invalidPosts.push(p);
+        else validPosts.push(p);
+      });
+
+      const activePool = state.category === '__INVALID__' ? invalidPosts : validPosts;
+
       // City dropdown
       const citySelect = document.getElementById('cityFilter');
       const cities = {};
-      posts.forEach(p => { if (p.city) cities[p.city] = (cities[p.city] || 0) + 1; });
+      activePool.forEach(p => { if (p.city) cities[p.city] = (cities[p.city] || 0) + 1; });
+      if (state.city !== 'ALL' && !cities[state.city]) {
+        state.city = 'ALL';
+      }
       const prevCity = state.city;
-      citySelect.innerHTML = `<option value="ALL">📍 全部城市 (${posts.length})</option>` +
+      citySelect.innerHTML = `<option value="ALL">📍 全部城市 (${activePool.length})</option>` +
         Object.entries(cities)
           .sort((a, b) => b[1] - a[1])
           .map(([c, cnt]) => `<option value="${esc(c)}" ${c === prevCity ? 'selected' : ''}>📍 ${esc(c)} (${cnt})</option>`)
           .join('');
 
-      // Category chips & datalist
+      // Category chips & datalist (counts reflect valid posts; dedicated invalid chip stands right next to ALL)
       const catCounts = {};
-      posts.forEach(p => { const c = p.category || '未分類'; catCounts[c] = (catCounts[c] || 0) + 1; });
+      validPosts.forEach(p => { const c = p.category || '未分類'; catCounts[c] = (catCounts[c] || 0) + 1; });
       const allCats = Object.keys(catCounts).sort((a, b) => catCounts[b] - catCounts[a]);
 
       document.getElementById('categoryOptions').innerHTML = allCats.map(c => `<option value="${esc(c)}"></option>`).join('');
 
       const chipContainer = document.getElementById('categoryChips');
-      const chips = ['ALL', ...allCats];
-      chipContainer.innerHTML = chips.map(cat => {
-        const cnt = cat === 'ALL' ? posts.length : catCounts[cat];
+      const allBtnHtml = `<button data-cat="ALL" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+        state.category === 'ALL'
+          ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+          : 'bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900'
+      }">全部收藏 <span class="opacity-75 font-mono ml-0.5">${validPosts.length}</span></button>`;
+
+      const invActive = state.category === '__INVALID__';
+      const invBtnStyle = invActive
+        ? 'bg-rose-600 text-white border-rose-600 shadow-xs'
+        : (invalidPosts.length > 0
+            ? 'bg-rose-50 text-rose-700 border-rose-300 hover:bg-rose-100'
+            : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100');
+      const invIcon = invalidPosts.length > 0 ? '⚠️' : '✅';
+      const invalidBtnHtml = `<button data-cat="__INVALID__" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${invBtnStyle}">${invIcon} 待驗證／失效 <span class="opacity-85 font-mono ml-0.5">${invalidPosts.length}</span></button>`;
+
+      const normalChipsHtml = allCats.map(cat => {
+        const cnt = catCounts[cat];
         const isAct = state.category === cat;
         const meta = getCatMeta(cat);
-        const label = cat === 'ALL' ? '全部收藏' : `${meta.icon} ${cat}`;
+        const label = `${meta.icon} ${cat}`;
         return `<button data-cat="${esc(cat)}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
           isAct
             ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
@@ -375,18 +529,168 @@
         }">${esc(label)} <span class="opacity-75 font-mono ml-0.5">${cnt}</span></button>`;
       }).join('');
 
+      chipContainer.innerHTML = allBtnHtml + invalidBtnHtml + normalChipsHtml;
+
       chipContainer.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
           state.category = btn.dataset.cat;
+          state.visibleCount = PAGE_SIZE;
+          if (state.category === '__INVALID__' && state.view === 'map') {
+            state.view = 'cards';
+          }
           render();
         });
       });
+
+      // Top Invalid / Unreadable Posts Banner
+      const bannerEl = document.getElementById('invalidAlertBanner');
+      if (state.category === '__INVALID__') {
+        bannerEl.classList.remove('hidden');
+        bannerEl.innerHTML = `
+          <div class="rounded-2xl border border-rose-200 bg-gradient-to-r from-rose-50 via-amber-50/60 to-rose-50 p-4 shadow-xs space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-xs font-bold">⚠️ 待驗證／失效貼文專區</span>
+                  <span class="text-sm font-bold text-rose-950">目前共有 ${invalidPosts.length} 筆異常或無法讀取的資料列</span>
+                </div>
+                <p class="text-xs text-rose-900/80 leading-relaxed">
+                  自動彙整試算表主旨或內容出現「貼文已失效、無效的貼文、連結已失效、私密帳號、無法讀取貼文內容」之列。建議先點 <strong>🔗 開啟原網址驗證</strong>，確認無效後點 <strong>🗑️ 驗證失效・刪除</strong>（若為登入可見的正常貼文，可點 <strong>✏️ 編輯保留</strong> 修改主旨即可移回有效收藏）。
+                </p>
+              </div>
+              <button type="button" id="backToValidBtn" class="shrink-0 px-3.5 py-2 rounded-xl bg-white border border-rose-200 hover:bg-rose-100/50 text-rose-800 text-xs font-semibold transition">
+                ⬅ 返回有效收藏 (${validPosts.length})
+              </button>
+            </div>
+            <div class="pt-2 border-t border-rose-200/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none font-semibold text-rose-900">
+                <input type="checkbox" id="fastDeleteToggle" ${state.fastDelete ? 'checked' : ''} class="rounded border-rose-300 text-rose-600 focus:ring-rose-500" />
+                <span>⚡ 連續清理模式（點擊「刪除」直接移除，免重複跳出確認視窗）</span>
+              </label>
+              <span class="text-[11px] text-rose-700">${config.gasUrl ? '🟢 已連線 Apps Script：刪除時將自動同步移除試算表對應列' : '💡 提示：於右上角「資料庫設定」填入 Apps Script 網址即可同步刪除試算表列'}</span>
+            </div>
+          </div>
+        `;
+        document.getElementById('backToValidBtn')?.addEventListener('click', () => {
+          state.category = 'ALL';
+          state.visibleCount = PAGE_SIZE;
+          render();
+        });
+        document.getElementById('fastDeleteToggle')?.addEventListener('change', e => {
+          state.fastDelete = e.target.checked;
+        });
+      } else if (invalidPosts.length > 0) {
+        bannerEl.classList.remove('hidden');
+        bannerEl.innerHTML = `
+          <div class="rounded-2xl border border-rose-200 bg-rose-50/90 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shadow-xs">
+            <div class="flex items-center gap-2 text-xs text-rose-900">
+              <span class="text-base">⚠️</span>
+              <span>試算表中有 <strong>${invalidPosts.length} 筆</strong>「貼文已失效／無效貼文／私密帳號／無法讀取」的資料列（已從一般列表隔離）</span>
+            </div>
+            <button type="button" id="jumpInvalidBtn" class="shrink-0 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition">
+              🔍 前往待驗證專區檢視與刪除 (${invalidPosts.length}) →
+            </button>
+          </div>
+        `;
+        document.getElementById('jumpInvalidBtn')?.addEventListener('click', () => {
+          state.category = '__INVALID__';
+          state.visibleCount = PAGE_SIZE;
+          if (state.view === 'map') state.view = 'cards';
+          render();
+        });
+      } else {
+        bannerEl.classList.add('hidden');
+        bannerEl.innerHTML = '';
+      }
+    }
+
+    function renderInvalidCompactRow(p) {
+      const rowNum = p.rowNumber || (p.id + 1);
+      const checked = verifiedIds.has(p.id);
+      const reason = p.conclusion || String(p.summary || '').replace(/📋\s*完整重點整理[：:\s]*/, '').slice(0, 140);
+      return `
+        <div data-id="${p.id}" class="post-card-item p-3.5 sm:px-5 bg-rose-50/20 hover:bg-rose-50/50 cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+          <div class="space-y-1 min-w-0 flex-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 text-[11px] font-bold font-mono">📊 第 ${rowNum} 列</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-medium">${esc(p.source || '連結')}</span>
+              ${p.time ? `<span class="text-[11px] text-slate-400">${esc(p.time)}</span>` : ''}
+              ${checked ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold">👁️ 已點開驗證</span>` : ''}
+              <span class="text-xs sm:text-sm font-bold text-rose-900">⚠️ ${esc(p.title)}</span>
+            </div>
+            ${reason ? `<p class="text-xs text-slate-600 line-clamp-1">${esc(reason)}</p>` : ''}
+            ${p.url ? `<p class="text-[11px] font-mono text-slate-400 truncate">${esc(p.url)}</p>` : ''}
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" data-verify-id="${p.id}" class="verify-link-btn px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">🔗 開啟驗證 ↗</a>` : ''}
+            <button type="button" data-edit-id="${p.id}" class="card-edit-btn px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">✏️ 保留</button>
+            <button type="button" data-del-id="${p.id}" class="card-del-btn px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition">🗑️ 刪除</button>
+          </div>
+        </div>`;
+    }
+
+    function renderInvalidCard(p) {
+      const rowNum = p.rowNumber || (p.id + 1);
+      const checked = verifiedIds.has(p.id);
+      const reason = p.conclusion || String(p.summary || '').replace(/📋\s*完整重點整理[：:\s]*/, '').slice(0, 180);
+      return `
+        <article data-id="${p.id}" class="post-card-item bg-white rounded-2xl border-2 border-rose-200/90 hover:border-rose-400 overflow-hidden shadow-xs hover:shadow-md cursor-pointer flex flex-col justify-between transition">
+          <div class="bg-gradient-to-r from-rose-600 to-amber-600 px-4 py-2.5 flex items-center justify-between gap-2 text-white">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-white/95 text-rose-800 text-[11px] font-extrabold font-mono shadow-xs">📊 第 ${rowNum} 列</span>
+              <span class="text-xs font-semibold">${esc(p.source || '社群連結')}</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              ${checked ? `<span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-bold">👁️ 已點開驗證</span>` : ''}
+              <span class="text-[11px] text-white/85">${esc(p.time || '')}</span>
+            </div>
+          </div>
+
+          <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            <div class="space-y-2.5">
+              <div class="flex items-start gap-1.5">
+                <span class="text-base leading-snug">⚠️</span>
+                <h2 class="font-bold text-sm sm:text-base text-rose-950 leading-snug">${esc(p.title)}</h2>
+              </div>
+
+              ${reason ? `
+                <div class="rounded-xl bg-rose-50/70 border border-rose-100 p-2.5 text-xs text-slate-700 leading-relaxed line-clamp-3">
+                  <span class="font-semibold text-rose-900">診斷說明：</span>${esc(reason)}
+                </div>
+              ` : ''}
+
+              ${p.url ? `
+                <div class="rounded-lg bg-slate-50 border border-slate-200/80 px-2.5 py-1.5 text-[11px] font-mono text-slate-600 break-all line-clamp-2">
+                  ${esc(p.url)}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex items-center gap-2">
+              ${p.url ? `
+                <a href="${esc(p.url)}" target="_blank" rel="noopener" data-verify-id="${p.id}" class="verify-link-btn flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold text-center shadow-xs transition">
+                  🔗 開啟原網址驗證 ↗
+                </a>
+              ` : ''}
+              <button type="button" data-edit-id="${p.id}" title="編輯主旨以保留此貼文" class="card-edit-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                ✏️ 保留
+              </button>
+              <button type="button" data-del-id="${p.id}" title="確認失效並刪除" class="card-del-btn py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition">
+                🗑️ 刪除
+              </button>
+            </div>
+          </div>
+        </article>`;
     }
 
     function render() {
       updateFiltersUI();
       const filtered = getDisplayPosts();
-      document.getElementById('syncBadge').textContent = `顯示 ${filtered.length} / ${posts.length} 篇`;
+      const validTotal = posts.filter(p => !isInvalidPost(p)).length;
+      const invalidTotal = posts.length - validTotal;
+      document.getElementById('syncBadge').textContent = state.category === '__INVALID__'
+        ? `待驗證 ${filtered.length} 筆（有效收藏 ${validTotal} 篇）`
+        : `顯示 ${filtered.length} / ${validTotal} 篇` + (invalidTotal > 0 ? ` · 待驗證 ${invalidTotal}` : '');
       document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.query);
 
       // View toggle buttons
@@ -399,6 +703,12 @@
 
       const feedSection = document.getElementById('feedSection');
       const mapSection = document.getElementById('mapSection');
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+
+      if (loadMoreObserver) {
+        loadMoreObserver.disconnect();
+        loadMoreObserver = null;
+      }
 
       if (state.view === 'map') {
         feedSection.classList.add('hidden');
@@ -412,25 +722,38 @@
 
       const grid = document.getElementById('postsGrid');
       if (filtered.length === 0) {
+        loadMoreWrap.classList.add('hidden');
         grid.className = 'py-16 text-center';
-        grid.innerHTML = `
-          <div class="max-w-sm mx-auto space-y-3">
-            <div class="text-4xl">🔍</div>
-            <div class="text-base font-bold text-slate-700">找不到符合條件的收藏貼文</div>
-            <p class="text-xs text-slate-500">試試換個關鍵字，或點下方按鈕清除篩選條件。</p>
-            <button id="resetFiltersBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">重設所有篩選</button>
-          </div>`;
+        const isInvTab = state.category === '__INVALID__';
+        grid.innerHTML = isInvTab && !state.query && state.city === 'ALL'
+          ? `
+            <div class="max-w-sm mx-auto space-y-3">
+              <div class="text-4xl">🎉</div>
+              <div class="text-base font-bold text-emerald-700">太棒了！目前沒有任何失效或待驗證的貼文</div>
+              <p class="text-xs text-slate-500">所有異常連結都已經清理完畢。</p>
+              <button id="resetFiltersBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">返回全部有效收藏</button>
+            </div>`
+          : `
+            <div class="max-w-sm mx-auto space-y-3">
+              <div class="text-4xl">🔍</div>
+              <div class="text-base font-bold text-slate-700">找不到符合條件的貼文</div>
+              <p class="text-xs text-slate-500">試試換個關鍵字，或點下方按鈕清除篩選條件。</p>
+              <button id="resetFiltersBtn" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">重設所有篩選</button>
+            </div>`;
         document.getElementById('resetFiltersBtn')?.addEventListener('click', () => {
-          state.category = 'ALL'; state.city = 'ALL'; state.query = '';
+          state.category = 'ALL'; state.city = 'ALL'; state.query = ''; state.visibleCount = PAGE_SIZE;
           document.getElementById('searchInput').value = '';
           render();
         });
         return;
       }
 
+      const visiblePosts = filtered.slice(0, state.visibleCount);
+
       if (state.view === 'compact') {
         grid.className = 'bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden shadow-xs';
-        grid.innerHTML = filtered.map(p => {
+        grid.innerHTML = visiblePosts.map(p => {
+          if (isInvalidPost(p)) return renderInvalidCompactRow(p);
           const meta = getCatMeta(p.category);
           const locStr = formatLocBadge(p);
           return `
@@ -453,7 +776,8 @@
         }).join('');
       } else {
         grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
-        grid.innerHTML = filtered.map(p => {
+        grid.innerHTML = visiblePosts.map(p => {
+          if (isInvalidPost(p)) return renderInvalidCard(p);
           const meta = getCatMeta(p.category);
           const locStr = formatLocBadge(p);
           const cover = p.driveId
@@ -502,6 +826,58 @@
             </article>`;
         }).join('');
       }
+
+      // Pagination / Infinite Scroll Sentinel
+      if (filtered.length > visiblePosts.length) {
+        const remaining = filtered.length - visiblePosts.length;
+        loadMoreWrap.classList.remove('hidden');
+        loadMoreWrap.innerHTML = `
+          <button type="button" id="loadMoreBtn" class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-xs sm:text-sm font-semibold text-slate-700 shadow-xs transition">
+            ⬇️ 載入更多貼文（已顯示 ${visiblePosts.length} / ${filtered.length} 篇，剩餘 ${remaining} 篇）
+          </button>
+        `;
+        const loadMoreBtn = document.getElementById('loadMoreBtn');
+        loadMoreBtn?.addEventListener('click', () => {
+          state.visibleCount += PAGE_SIZE;
+          render();
+        });
+        if ('IntersectionObserver' in window && loadMoreBtn) {
+          loadMoreObserver = new IntersectionObserver(entries => {
+            if (entries.some(e => e.isIntersecting)) {
+              state.visibleCount += PAGE_SIZE;
+              render();
+            }
+          }, { rootMargin: '320px' });
+          loadMoreObserver.observe(loadMoreBtn);
+        }
+      } else {
+        loadMoreWrap.classList.add('hidden');
+        loadMoreWrap.innerHTML = '';
+      }
+
+      grid.querySelectorAll('.verify-link-btn').forEach(link => {
+        link.addEventListener('click', e => {
+          e.stopPropagation();
+          const vid = Number(link.dataset.verifyId);
+          if (vid) {
+            verifiedIds.add(vid);
+            setTimeout(() => render(), 150);
+          }
+        });
+      });
+
+      grid.querySelectorAll('.card-edit-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const eid = Number(btn.dataset.editId);
+          const p = posts.find(x => x.id === eid);
+          if (!p) return;
+          state.activePostId = eid;
+          state.isEditing = true;
+          renderDetailModalContent();
+          document.getElementById('detailModal').classList.remove('hidden');
+        });
+      });
 
       grid.querySelectorAll('.card-del-btn').forEach(btn => {
         btn.addEventListener('click', e => {
@@ -628,7 +1004,11 @@
       if (!p) return;
       const meta = getCatMeta(p.category);
       const locStr = formatLocBadge(p);
+      const rowBadge = p.rowNumber ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-mono font-semibold">第 ${p.rowNumber} 列</span>` : '';
+      const invBadge = isInvalidPost(p) ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 font-bold">⚠️ 待驗證／失效</span>` : '';
       document.getElementById('modalHeaderMeta').innerHTML = `
+        ${invBadge}
+        ${rowBadge}
         <span class="px-2 py-0.5 rounded-md border font-semibold ${meta.badge}">${meta.icon} ${esc(p.category)}</span>
         ${locStr ? `<span>📍 ${esc(locStr)}</span>` : ''}
         ${p.time ? `<span>· ${esc(p.time)}</span>` : ''}
@@ -820,17 +1200,16 @@
 
         if (data && data.ok && Array.isArray(data.posts)) {
           const deletedSet = new Set(getDeletedUrls());
-          posts = data.posts.filter(p =>
-            p.category !== '失敗' &&
-            !String(p.title || '').match(/無法讀取|連結失效/) &&
-            !deletedSet.has(p.url)
-          );
+          // 保留所有有效與待驗證／失效貼文（不再過濾掉「無法讀取」或「連結失效」列，讓使用者能在待驗證專區檢視刪除）
+          posts = data.posts.filter(p => !deletedSet.has(p.url));
           savePostsCache();
           lastSyncTs = Date.now();
           render();
-          if (badge) badge.textContent = `🟢 已同步 · ${getDisplayPosts().length} / ${posts.length} 篇`;
+          const validCnt = posts.filter(p => !isInvalidPost(p)).length;
+          const invCnt = posts.length - validCnt;
+          if (badge) badge.textContent = `🟢 已同步 · 有效 ${validCnt} 篇` + (invCnt > 0 ? ` · 待驗證 ${invCnt}` : '');
           if (!silent) {
-            alert(`✅ 已從「存貼文」試算表同步 ${posts.length} 篇最新貼文！`);
+            alert(`✅ 已從「存貼文」試算表同步 ${posts.length} 篇貼文（有效收藏 ${validCnt} 篇、待驗證／失效 ${invCnt} 筆）！`);
           }
           return;
         }
@@ -996,20 +1375,24 @@ ${md.slice(0, 4500)}`;
     // Event bindings
     document.getElementById('searchInput').addEventListener('input', e => {
       state.query = e.target.value;
+      state.visibleCount = PAGE_SIZE;
       render();
     });
     document.getElementById('clearSearchBtn').addEventListener('click', () => {
       state.query = '';
+      state.visibleCount = PAGE_SIZE;
       document.getElementById('searchInput').value = '';
       render();
     });
     document.getElementById('cityFilter').addEventListener('change', e => {
       state.city = e.target.value;
+      state.visibleCount = PAGE_SIZE;
       render();
     });
     document.querySelectorAll('.view-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.view = btn.dataset.view;
+        state.visibleCount = PAGE_SIZE;
         render();
       });
     });
